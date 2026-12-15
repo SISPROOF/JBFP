@@ -1,0 +1,52 @@
+# ==============================================================================
+# Obsidian — Local UI State & Transient Files
+# ==============================================================================
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# ==============================================================================
+# Raw Course Materials — Local-Only (READ-ONLY Inputs, Backed Up Externally)
+# Keeps _raw/INTAKE.md and empty intake folder skeletons tracked in Git,
+# while ignoring all raw files placed inside _raw/.
+# ==============================================================================
+_raw/*
+!_raw/INTAKE.md
+!_raw/01-course-summary/
+_raw/01-course-summary/*
+!_raw/01-course-summary/.gitkeep
+!_raw/02-assignments/
+_raw/02-assignments/*
+!_raw/02-assignments/.gitkeep
+!_raw/03-slides-and-refs/
+_raw/03-slides-and-refs/*
+!_raw/03-slides-and-refs/.gitkeep
+!_raw/04-existing-drafts/
+_raw/04-existing-drafts/*
+!_raw/04-existing-drafts/.gitkeep
+
+# ==============================================================================
+# OS & Editor Artifacts
+# ==============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/.ropeproject
+
+# ==============================================================================
+# Scripts, Tooling & Build Outputs (Future Validation / Render Pipelines)
+# ==============================================================================
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+dist/
+build/
+*.log
