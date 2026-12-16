@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch01-context-diagram" name="תרשים תוכן סימטרי — מוסך הכוכב (As-Is)">
+    <mxGraphModel dx="1760" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- כותרות עמודות להבהרת הסימטריה -->
+        <mxCell id="hdr-in" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;ישויות מזינות קלט (Data In)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#eef4fb;strokeColor=#4a7ebb;fontColor=#1b365d;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="20" width="240" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-out" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;ישויות מקבלות פלט (Data Out)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#eef7f1;strokeColor=#3b8754;fontColor=#1d4d2c;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="240" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- המערכת במרכז (אליפסה) -->
+        <mxCell id="sys" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מערכת המידע הקיימת&lt;br/&gt;מוסך &amp;quot;הכוכב&amp;quot;&lt;br/&gt;(מצב קיים — As-Is)&lt;/b&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;fontStyle=1;fillColor=#1b365d;strokeColor=#0f2340;fontColor=#ffffff;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="710" y="75" width="260" height="835" as="geometry" />
+        </mxCell>
+
+        <!-- צד ימין: 9 ישויות דו כיווניות + ישות חד כיוונית לקלט (מתזמן) -->
+        <mxCell id="in-1" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;לקוח פרטי / נהג מביא רכב&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="80" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-2" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;לקוח עסקי / מנהל צי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="165" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-3" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;גורם מממן צד ג&#39; (ביטוח / אחריות)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="250" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-4" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;ספק חלפים&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="335" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-5" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;נציג שירות וקבלה&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="420" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-6" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל עבודה&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="505" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-7" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל מחסן / מחסנאי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="590" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-8" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מכונאי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="675" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-9" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל מוסך / הנהלת חשבונות&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#1b365d;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="760" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in-10" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מתזמן תקופתי (שעון)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(חד-כיווני — קלט בלבד)&lt;/i&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#fff8e6;strokeColor=#d69e2e;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="845" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- צד שמאל: 9 ישויות דו כיווניות + ישות חד כיוונית לפלט (רואה חשבון / רשויות מס) -->
+        <mxCell id="out-1" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;לקוח פרטי / נהג מביא רכב&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-2" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;לקוח עסקי / מנהל צי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="165" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-3" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;גורם מממן צד ג&#39; (ביטוח / אחריות)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="250" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-4" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;ספק חלפים&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="335" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-5" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;נציג שירות וקבלה&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="420" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-6" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל עבודה&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="505" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-7" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל מחסן / מחסנאי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="590" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-8" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מכונאי&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="675" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-9" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;מנהל מוסך / הנהלת חשבונות&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#3b8754;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="50" y="760" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out-10" value="&lt;div dir=&quot;rtl&quot;&gt;&lt;b&gt;רואה חשבון / רשויות מס&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(חד-כיווני — פלט בלבד)&lt;/i&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#f3e8ff;strokeColor=#7e22ce;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="50" y="845" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- חצי קלט (מימין אל המערכת עם עוגני exit/entry מפורשים) -->
+        <mxCell id="f-in-1" value="בקשת תור, פרטי זיהוי ורכב, אישור הצעה ותשלום" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.036;" edge="1" parent="1" source="in-1" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="105" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-2" value="הסכם שירות והנחות, הזמנות טיפול לצי ותשלום מרוכז" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.138;" edge="1" parent="1" source="in-2" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="190" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-3" value="אישור כיסוי, כתב התחייבות והעברת תשלום" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.240;" edge="1" parent="1" source="in-3" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="275" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-4" value="הצעות מחיר, תעודות משלוח וחשבוניות ספק" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.341;" edge="1" parent="1" source="in-4" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="360" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-5" value="פרטי כרטיס טיפול, פרטי תור, אישור לקוח ונתוני גבייה" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.443;" edge="1" parent="1" source="in-5" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="445" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-6" value="החלטות שיבוץ עמדות ומכונאים ואישור חריגות" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.545;" edge="1" parent="1" source="in-6" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="530" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-7" value="נתוני ניפוק וקליטת חלפים ותוצאות ספירת מלאי" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.647;" edge="1" parent="1" source="in-7" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-8" value="ממצאי אבחון, תקלות נוספות ודיווח שעות ביצוע" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.749;" edge="1" parent="1" source="in-8" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="700" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-9" value="מחירונים, תנאי תמריצים ומדיניות הנחות" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#1b365d;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.850;" edge="1" parent="1" source="in-9" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="785" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-in-10" value="טריגר מועד טיפול תקופתי (לוח שנה / תאריך יעד)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#b7791f;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.956;" edge="1" parent="1" source="in-10" target="sys">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="970" y="873" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- חצי פלט (מהמערכת אל שמאל עם עוגני exit/entry מפורשים) -->
+        <mxCell id="f-out-1" value="תזכורת טיפול, הצעת מחיר, חשבונית והודעת שחרור" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.036;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="105" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-2" value="הצעות מחיר לפי הסכם, פירוט טיפולים וחיוב תקופתי" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.138;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="190" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-3" value="ממצאי אבחון והצעת מחיר לאישור ודרישת תשלום" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.240;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="275" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-4" value="הזמנת רכש חלפים ואישור קבלה / החזרת פריטים" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.341;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="360" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-5" value="היסטוריית רכב חלקית, סטטוס כרטיס ופירוט חיוב" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.443;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-5">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="445" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-6" value="רשימת תורים, כרטיסי טיפול פתוחים ורישומי שעות ידניים" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.545;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-6">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="530" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-7" value="יתרות מלאי רשומות (חלקיות) ודרישות חלפים לטיפולים" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.647;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-7">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-8" value="הנחיות כרטיס טיפול והקצאת עבודה" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.749;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-8">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="700" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-9" value="ריכוז חשבוניות וגיליונות ריכוז חודשיים (תמריצים והוצאות)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#2f6f44;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.850;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-9">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="785" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="f-out-10" value="ריכוז חשבוניות חודשי ומסמכי הוצאות" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;fontFamily=Arial;fontSize=11;strokeColor=#7e22ce;strokeWidth=1.4;labelBackgroundColor=#ffffff;exitX=0;exitY=0.956;entryX=1;entryY=0.5;" edge="1" parent="1" source="sys" target="out-10">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="873" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
