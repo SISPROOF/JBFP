@@ -1,0 +1,348 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch04-erd-barker" name="מודל נתונים מושגי (Barker ERD) — מוסך הכוכב">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2500" pageHeight="1960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="&lt;b&gt;מודל נתונים מושגי (Barker ERD) — מערכת ניהול מוסך &quot;הכוכב&quot;&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=17;fillColor=#1e3a8a;fontColor=#ffffff;strokeColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="50" y="15" width="2360" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Zones (Layer 1 background containers) -->
+        <mxCell id="zone-1" value="&lt;b&gt;אזור 1: לקוחות, רכבים וגורמים מממנים (PKG-01, PKG-02)&lt;/b&gt;" style="erdZone=1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="70" width="1060" height="545" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-2" value="&lt;b&gt;אזור 2: תורים, עמדות, עובדים, משמרות וביקורת (PKG-03, PKG-10)&lt;/b&gt;" style="erdZone=1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fillColor=#fffbeb;strokeColor=#fcd34d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="1250" height="545" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-3" value="&lt;b&gt;אזור 3: ליבת כרטיסי טיפול, הצעות מחיר ומחירון (PKG-04, PKG-05, PKG-09)&lt;/b&gt;" style="erdZone=1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fillColor=#eef2ff;strokeColor=#a5b4fc;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="655" width="1380" height="465" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-4" value="&lt;b&gt;אזור 4: מלאי, ספקים ורכש (PKG-06, PKG-07, PKG-08)&lt;/b&gt;" style="erdZone=1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fillColor=#f0fdf4;strokeColor=#86efac;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="655" width="930" height="875" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-5" value="&lt;b&gt;אזור 5: כספים, גבייה ופרמטרים OCP (PKG-11)&lt;/b&gt;" style="erdZone=1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fillColor=#fdf2f8;strokeColor=#f9a8d4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="1145" width="1380" height="385" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 1 ENTITIES -->
+        <!-- Supertype: Customer (Box-in-Box) -->
+        <mxCell id="ent-cust" value="לקוח (Supertype)&lt;br&gt;# קוד_לקוח&lt;br&gt;* טלפון_ראשי&lt;br&gt;o דוא&quot;ל&lt;br&gt;o כתובת&lt;br&gt;* ערוץ_הודעות_מועדף&lt;br&gt;* אישור_קבלת_הודעות&lt;br&gt;* סטטוס_לקוח" style="barkerEntity=1;barkerSupertype=1;startSize=28;headerFill=#bfdbfe;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="105" width="400" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-cust-priv" value="לקוח_פרטי&lt;br&gt;* תז_לקוח (ייחודי)&lt;br&gt;* שם_פרטי&lt;br&gt;* שם_משפחה" style="barkerEntity=1;startSize=24;headerFill=#dbeafe;fillColor=#f8fafc;strokeColor=#2563eb;strokeWidth=1.4;" vertex="1" parent="ent-cust">
+          <mxGeometry x="210" y="180" width="175" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-cust-biz" value="לקוח_עסקי&lt;br&gt;* חפ_חברה (ייחודי)&lt;br&gt;* שם_חברה&lt;br&gt;o איש_קשר_ראשי" style="barkerEntity=1;startSize=24;headerFill=#dbeafe;fillColor=#f8fafc;strokeColor=#2563eb;strokeWidth=1.4;" vertex="1" parent="ent-cust">
+          <mxGeometry x="15" y="180" width="175" height="102" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ent-own" value="בעלות_רכב (חלשה)&lt;br&gt;# תאריך_התחלת_בעלות&lt;br&gt;o תאריך_סיום_בעלות" style="barkerEntity=1;startSize=26;headerFill=#dbeafe;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="115" width="215" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-veh" value="רכב&lt;br&gt;# מספר_רישוי&lt;br&gt;* יצרן&lt;br&gt;* דגם&lt;br&gt;* שנת_ייצור&lt;br&gt;o צבע&lt;br&gt;o קילומטראז_מדווח&lt;br&gt;o הערות_טכניות&lt;br&gt;* סטטוס_רכב" style="barkerEntity=1;startSize=26;headerFill=#bfdbfe;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="105" width="230" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-drv" value="נהג_מורשה (חלשה)&lt;br&gt;# תז_נהג&lt;br&gt;# תאריך_תחילת_הרשאה&lt;br&gt;* שם_מלא&lt;br&gt;* טלפון&lt;br&gt;o תאריך_סיום_הרשאה" style="barkerEntity=1;startSize=26;headerFill=#dbeafe;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="340" width="230" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-rem" value="תזכורת_טיפול&lt;br&gt;# קוד_תזכורת&lt;br&gt;* תאריך_יצירה&lt;br&gt;o תאריך_שליחה&lt;br&gt;* ערוץ_הפצה&lt;br&gt;* סטטוס_תזכורת" style="barkerEntity=1;startSize=26;headerFill=#dbeafe;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="255" width="215" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-payer" value="גורם_מממן&lt;br&gt;# קוד_מממן&lt;br&gt;* חפ_מממן (ייחודי)&lt;br&gt;* שם_גורם_מממן&lt;br&gt;* סוג_מממן&lt;br&gt;* פרטי_התקשרות" style="barkerEntity=1;startSize=26;headerFill=#bfdbfe;fillColor=#ffffff;strokeColor=#1d4ed8;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="450" width="230" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-guar" value="כתב_התחייבות&lt;br&gt;# מספר_התחייבות&lt;br&gt;* תאריך_הנפקה&lt;br&gt;* תאריך_תוקף&lt;br&gt;* תקרת_כיסוי&lt;br&gt;* סטטוס_התחייבות" style="barkerEntity=1;startSize=26;headerFill=#dbeafe;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="450" width="230" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 2 ENTITIES -->
+        <mxCell id="ent-apt" value="תור&lt;br&gt;# קוד_תור&lt;br&gt;* מועד_מתוכנן&lt;br&gt;* משך_מתוכנן_דקות&lt;br&gt;* סוג_קליטה&lt;br&gt;o תיאור_בדיקה_מבוקשת&lt;br&gt;* סטטוס_תור&lt;br&gt;o דגל_חריגת_קיבולת&lt;br&gt;o נימוק_חריגה_או_ביטול" style="barkerEntity=1;startSize=26;headerFill=#fde68a;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="105" width="240" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-bay" value="עמדת_עבודה&lt;br&gt;# קוד_עמדה&lt;br&gt;* שם_עמדה&lt;br&gt;* סוג_עמדה&lt;br&gt;* סטטוס_עמדה" style="barkerEntity=1;startSize=26;headerFill=#fde68a;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="340" width="240" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-emp" value="עובד&lt;br&gt;# קוד_עובד&lt;br&gt;* תז_עובד (ייחודי)&lt;br&gt;* שם_מלא&lt;br&gt;* תפקיד&lt;br&gt;o עלות_שעה&lt;br&gt;* סטטוס_עובד" style="barkerEntity=1;startSize=26;headerFill=#fde68a;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="210" width="230" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-cert" value="הסמכת_עובד (חלשה)&lt;br&gt;# סוג_הסמכה&lt;br&gt;* תאריך_קבלת_הסמכה&lt;br&gt;o תאריך_תוקף" style="barkerEntity=1;startSize=26;headerFill=#fef3c7;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="660" y="445" width="230" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-shf" value="משמרת&lt;br&gt;# קוד_משמרת&lt;br&gt;* תאריך_משמרת&lt;br&gt;* שעת_התחלה_מתוכננת&lt;br&gt;* שעת_סיום_מתוכננת&lt;br&gt;* סטטוס_משמרת" style="barkerEntity=1;startSize=26;headerFill=#fef3c7;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="340" y="105" width="230" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-abs" value="היעדרות_עובד&lt;br&gt;# קוד_היעדרות&lt;br&gt;* תאריך_התחלה&lt;br&gt;* תאריך_סיום&lt;br&gt;* סוג_היעדרות" style="barkerEntity=1;startSize=26;headerFill=#fef3c7;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="340" y="275" width="230" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-att" value="דיווח_נוכחות&lt;br&gt;# קוד_נוכחות&lt;br&gt;* חותמת_כניסה&lt;br&gt;o חותמת_יציאה" style="barkerEntity=1;startSize=26;headerFill=#fef3c7;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="340" y="445" width="230" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-audit" value="רשומת_ביקורת&lt;br&gt;# קוד_ביקורת&lt;br&gt;* חותמת_זמן&lt;br&gt;* סוג_ישות&lt;br&gt;* מזהה_רשומה&lt;br&gt;* סוג_פעולה&lt;br&gt;o נימוק" style="barkerEntity=1;startSize=26;headerFill=#e2e8f0;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="75" y="210" width="195" height="158" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 3 ENTITIES -->
+        <mxCell id="ent-srv" value="כרטיס_טיפול (ציר ליבה)&lt;br&gt;# מספר_כרטיס&lt;br&gt;* תאריך_פתיחה&lt;br&gt;* קילומטראז_כניסה&lt;br&gt;* תלונת_לקוח&lt;br&gt;o ממצאי_אבחון&lt;br&gt;* שם_מביא_רכב&lt;br&gt;* סוג_גורם_משלם&lt;br&gt;* סטטוס_כרטיס&lt;br&gt;o תוצאת_בקרת_איכות&lt;br&gt;o חותמת_סגירה_טכנית&lt;br&gt;o חותמת_שחרור_רכב" style="barkerEntity=1;startSize=28;headerFill=#c7d2fe;fillColor=#ffffff;strokeColor=#4338ca;strokeWidth=2.2;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="720" width="275" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-qot" value="הצעת_מחיר&lt;br&gt;# מספר_הצעה&lt;br&gt;* מספר_גרסה&lt;br&gt;* תאריך_הפקה&lt;br&gt;* סטטוס_הצעה&lt;br&gt;o זהות_מאשר&lt;br&gt;o חותמת_החלטה&lt;br&gt;o נימוק_דחייה" style="barkerEntity=1;startSize=26;headerFill=#e0e7ff;fillColor=#ffffff;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="720" width="235" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-qline" value="שורת_הצעת_מחיר (חלשה)&lt;br&gt;# מספר_שורה&lt;br&gt;* כמות_מוצעת&lt;br&gt;* מחיר_יחידה_מוצע" style="barkerEntity=1;startSize=26;headerFill=#e0e7ff;fillColor=#ffffff;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="2085" y="720" width="245" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-wline" value="שורת_עבודה_בכרטיס (חלשה)&lt;br&gt;# מספר_שורה&lt;br&gt;* שעות_תקן_בפועל&lt;br&gt;* מחיר_בפועל_לעבודה&lt;br&gt;* סטטוס_שורה" style="barkerEntity=1;startSize=26;headerFill=#e0e7ff;fillColor=#ffffff;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="965" width="235" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-cat" value="סעיף_עבודה_במחירון&lt;br&gt;# קוד_סעיף_עבודה&lt;br&gt;* תיאור_עבודה&lt;br&gt;* סטטוס_סעיף" style="barkerEntity=1;startSize=26;headerFill=#c7d2fe;fillColor=#ffffff;strokeColor=#4338ca;" vertex="1" parent="1">
+          <mxGeometry x="2085" y="850" width="245" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-cat-hist" value="היסטוריית_תעריף_עבודה (חלשה)&lt;br&gt;# תאריך_תחולה&lt;br&gt;o תאריך_סיום&lt;br&gt;* שעות_תקן&lt;br&gt;o תעריף_פרטני" style="barkerEntity=1;startSize=26;headerFill=#e0e7ff;fillColor=#ffffff;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="2085" y="980" width="245" height="124" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 4 ENTITIES -->
+        <mxCell id="ent-preq" value="דרישת_חלפים&lt;br&gt;# קוד_דרישה&lt;br&gt;* תאריך_דרישה&lt;br&gt;* כמות_מבוקשת&lt;br&gt;* סטטוס_דרישה" style="barkerEntity=1;startSize=26;headerFill=#dcfce7;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="720" y="720" width="230" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-imv" value="תנועת_מלאי (יומן נעול)&lt;br&gt;# קוד_תנועה&lt;br&gt;* סוג_תנועה&lt;br&gt;* כמות_בפועל&lt;br&gt;* עלות_בפועל_ליחידה&lt;br&gt;o מחיר_מכירה_בפועל&lt;br&gt;* חותמת_תנועה&lt;br&gt;o נימוק_תנועה" style="barkerEntity=1;startSize=26;headerFill=#bbf7d0;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="720" y="910" width="230" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-inv" value="פריט_מלאי&lt;br&gt;# מקט_חלף&lt;br&gt;* תיאור_חלף&lt;br&gt;* מיקום_מדף&lt;br&gt;* סף_מינימום&lt;br&gt;* סטטוס_מקט" style="barkerEntity=1;startSize=26;headerFill=#bbf7d0;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="395" y="794" width="230" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-inv-hist" value="היסטוריית_מחיר_חלף (חלשה)&lt;br&gt;# תאריך_תחולה&lt;br&gt;o תאריך_סיום&lt;br&gt;* מחיר_עלות_רכש&lt;br&gt;* מחיר_מחירון_מכירה" style="barkerEntity=1;startSize=26;headerFill=#dcfce7;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="395" y="1005" width="230" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-sup" value="ספק&lt;br&gt;# קוד_ספק&lt;br&gt;* חפ_ספק (ייחודי)&lt;br&gt;* שם_ספק&lt;br&gt;* פרטי_התקשרות&lt;br&gt;o תנאי_אספקה&lt;br&gt;* סטטוס_ספק" style="barkerEntity=1;startSize=26;headerFill=#bbf7d0;fillColor=#ffffff;strokeColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="75" y="785" width="225" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-po" value="הזמנת_רכש&lt;br&gt;# מספר_הזמנה&lt;br&gt;* תאריך_יצירה&lt;br&gt;* סטטוס_הזמנה&lt;br&gt;o חותמת_אישור_חריג&lt;br&gt;o נימוק_ביטול" style="barkerEntity=1;startSize=26;headerFill=#dcfce7;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1220" width="225" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-poline" value="שורת_הזמנת_רכש (חלשה)&lt;br&gt;# מספר_שורה&lt;br&gt;* כמות_מוזמנת&lt;br&gt;* מחיר_יחידה_מוסכם" style="barkerEntity=1;startSize=26;headerFill=#dcfce7;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="395" y="1235" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-rcpt" value="קליטת_משלוח&lt;br&gt;# קוד_קליטה&lt;br&gt;* מספר_תעודת_משלוח&lt;br&gt;* חותמת_קליטה" style="barkerEntity=1;startSize=26;headerFill=#dcfce7;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1235" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 5 ENTITIES -->
+        <mxCell id="ent-invdoc" value="מסמך_חיוב (חשבונית/זיכוי)&lt;br&gt;# מספר_מסמך_סידורי&lt;br&gt;* סוג_מסמך&lt;br&gt;* תאריך_הפקה&lt;br&gt;* שיעור_מעמ_בפועל&lt;br&gt;o נימוק_זיכוי" style="barkerEntity=1;startSize=26;headerFill=#fbcfe8;fillColor=#ffffff;strokeColor=#be185d;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1220" width="275" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-pay" value="תשלום&lt;br&gt;# קוד_תשלום&lt;br&gt;* סכום_תשלום&lt;br&gt;* אמצעי_תשלום&lt;br&gt;* תאריך_תשלום&lt;br&gt;* סוג_רישום&lt;br&gt;o נימוק_היפוך" style="barkerEntity=1;startSize=26;headerFill=#fce7f3;fillColor=#ffffff;strokeColor=#db2777;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="1215" width="235" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-rec" value="קבלה&lt;br&gt;# מספר_קבלה_סידורי&lt;br&gt;* תאריך_הפקה" style="barkerEntity=1;startSize=26;headerFill=#fce7f3;fillColor=#ffffff;strokeColor=#db2777;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="1215" width="235" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-param" value="פרמטר_מערכת (OCP)&lt;br&gt;# קוד_פרמטר&lt;br&gt;# תאריך_תחולה&lt;br&gt;o תאריך_סיום&lt;br&gt;* ערך_פרמטר&lt;br&gt;* תיאור_פרמטר" style="barkerEntity=1;startSize=26;headerFill=#e2e8f0;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="1325" width="235" height="136" as="geometry" />
+        </mxCell>
+
+        <!-- BARKER RELATIONSHIPS (Strictly orthogonal dy=0.0px / dx=0.0px) -->
+        <!-- Zone 1 -->
+        <mxCell id="r-cust-own" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#1d4ed8;exitX=0;exitY=0.1864;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-cust" target="ent-own"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-veh-own" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#1d4ed8;exitX=1;exitY=0.2973;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-veh" target="ent-own"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-veh-drv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#1d4ed8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-veh" target="ent-drv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-cust-rem" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#1d4ed8;exitX=0;exitY=0.7458;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-cust" target="ent-rem"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-veh-rem" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#1d4ed8;exitX=1;exitY=0.8;entryX=0;entryY=0.3;" edge="1" parent="1" source="ent-veh" target="ent-rem">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1650" y="253" /><mxPoint x="1650" y="297" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-payer-guar" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#1d4ed8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-payer" target="ent-guar"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-cust-guar" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#1d4ed8;exitX=0.2;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="ent-cust" target="ent-guar">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2060" y="425" /><mxPoint x="1932" y="425" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 2 and Cross Zone 1 to 2 to 3 -->
+        <mxCell id="r-veh-apt" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#b45309;exitX=0;exitY=0.5027;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-veh" target="ent-apt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-emp-apt" value="אישור חריגה" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#b45309;fontSize=9.5;exitX=1;exitY=0.2;entryX=0;entryY=0.65;" edge="1" parent="1" source="ent-emp" target="ent-apt">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="955" y="242" /><mxPoint x="955" y="226" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-cert" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#b45309;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-emp" target="ent-cert"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-emp-shf" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#b45309;exitX=0;exitY=0.25;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-emp" target="ent-shf">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="250" /><mxPoint x="615" y="175" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-abs" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#b45309;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-emp" target="ent-abs">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="297" /><mxPoint x="615" y="336" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-att" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#b45309;exitX=0;exitY=0.85;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-emp" target="ent-att">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="344" /><mxPoint x="615" y="499" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-audit" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#475569;exitX=0;exitY=0.9177;entryX=0.5;entryY=1;" edge="1" parent="1" source="ent-emp" target="ent-audit">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="592" y="355" /><mxPoint x="592" y="578" /><mxPoint x="172.5" y="578" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 3 Hub Links (Distinct separated lanes y=622, 632, 642, 652) -->
+        <mxCell id="r-cat-apt" value="סוג טיפול" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#b45309;fontSize=9.5;exitX=1;exitY=0.1961;entryX=1;entryY=0.8333;" edge="1" parent="1" source="ent-cat" target="ent-apt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2365" y="870" />
+              <mxPoint x="2365" y="606" />
+              <mxPoint x="1296" y="606" />
+              <mxPoint x="1296" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-veh-srv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#4338ca;exitX=0;exitY=0.92;entryX=0.45;entryY=0;" edge="1" parent="1" source="ent-veh" target="ent-srv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1325" y="275" /><mxPoint x="1325" y="644" /><mxPoint x="1434" y="644" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-apt-srv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=none;strokeColor=#4338ca;exitX=0.2;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="ent-apt" target="ent-srv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1078" y="315" /><mxPoint x="1008" y="315" /><mxPoint x="1008" y="632" /><mxPoint x="1365" y="632" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-bay-srv" value="שיבוץ עמדה" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#4338ca;fontSize=9.5;exitX=0.5;exitY=1;entryX=0.32;entryY=0;" edge="1" parent="1" source="ent-bay" target="ent-srv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1150" y="620" /><mxPoint x="1398" y="620" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-srv" value="מכונאי משובץ" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#4338ca;fontSize=9.5;labelOffsetY=35;exitX=1;exitY=0.72;entryX=0.06;entryY=0;" edge="1" parent="1" source="ent-emp" target="ent-srv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="985" y="324" /><mxPoint x="985" y="666" /><mxPoint x="1326" y="666" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-guar-srv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#4338ca;exitX=0;exitY=0.65;entryX=0.75;entryY=0;" edge="1" parent="1" source="ent-guar" target="ent-srv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1655" y="541" /><mxPoint x="1655" y="644" /><mxPoint x="1516" y="644" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Service Ticket, Quote, QuoteLine (XOR), WorkLine, Catalog -->
+        <mxCell id="r-srv-qot" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#4f46e5;exitX=1;exitY=0.3468;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-srv" target="ent-qot"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-qot-qline" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#4f46e5;exitX=1;exitY=0.3081;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-qot" target="ent-qline"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-qline-cat" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=1;startArrow=ERmany;strokeColor=#4f46e5;exitX=0.72;exitY=0;entryX=1;entryY=0.6;" edge="1" parent="1" source="ent-qline" target="ent-cat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2261" y="698" />
+              <mxPoint x="2348" y="698" />
+              <mxPoint x="2348" y="911" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-qline-inv" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=1;startArrow=ERmany;strokeColor=#4f46e5;exitX=0.28;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-qline" target="ent-inv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2154" y="698" />
+              <mxPoint x="510" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arc-xor-qline" value="XOR" style="curved=1;endArrow=none;startArrow=none;strokeColor=#4f46e5;fontColor=#4f46e5;fontStyle=1;fontSize=9.5;strokeWidth=1.8;labelOffsetX=-30;labelOffsetY=-10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2148" y="709" as="sourcePoint" />
+            <mxPoint x="2267" y="709" as="targetPoint" />
+            <Array as="points"><mxPoint x="2207" y="701" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="r-srv-wline" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#4f46e5;exitX=1;exitY=0.82;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-srv" target="ent-wline">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1650" y="923" /><mxPoint x="1650" y="1026" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-cat-wline" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#4f46e5;exitX=0;exitY=0.5;entryX=1;entryY=0.35;" edge="1" parent="1" source="ent-cat" target="ent-wline">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2020" y="901" /><mxPoint x="2020" y="1008" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-cat-hist" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#4f46e5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-cat" target="ent-cat-hist"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Zone 4 (Inventory, Suppliers, Procurement and Employee Links) -->
+        <mxCell id="r-srv-preq" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#16a34a;exitX=0;exitY=0.246;entryX=1;entryY=0.5;" edge="1" parent="1" source="ent-srv" target="ent-preq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-srv-imv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#16a34a;exitX=0;exitY=0.75;entryX=1;entryY=0.45;" edge="1" parent="1" source="ent-srv" target="ent-imv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1080" y="906" /><mxPoint x="1080" y="989" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-preq-imv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#16a34a;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-preq" target="ent-imv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-inv-preq" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#16a34a;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-inv" target="ent-preq">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="670" y="829" /><mxPoint x="670" y="781" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-inv-imv" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;barkerDiamond=end;strokeColor=#15803d;strokeWidth=1.6;exitX=1;exitY=0.75;entryX=0;entryY=0.35;" edge="1" parent="1" source="ent-inv" target="ent-imv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="670" y="899" /><mxPoint x="670" y="971" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-inv-hist" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#16a34a;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-inv" target="ent-inv-hist"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-sup-inv" value="ספק מועדף" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#16a34a;fontSize=9.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-sup" target="ent-inv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-sup-po" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#16a34a;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-sup" target="ent-po"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-po-poline" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=0;endArrow=ERmanyBar;strokeColor=#16a34a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-po" target="ent-poline"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r-inv-poline" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#16a34a;exitX=0;exitY=0.85;entryX=0.2;entryY=0;" edge="1" parent="1" source="ent-inv" target="ent-poline">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="913" /><mxPoint x="345" y="1175" /><mxPoint x="441" y="1175" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-po-rcpt" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#16a34a;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="ent-po" target="ent-rcpt">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="187" y="1425" /><mxPoint x="835" y="1425" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-rcpt-imv" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=1;endArrow=ERmany;strokeColor=#16a34a;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="ent-rcpt" target="ent-imv"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Employee -> PartsRequest (requester) and Employee -> InventoryMovement (executor) -->
+        <mxCell id="r-emp-preq" value="דורש" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#475569;fontSize=9.5;labelOffsetY=-50;exitX=1;exitY=0.85;entryX=0.85;entryY=0;" edge="1" parent="1" source="ent-emp" target="ent-preq">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="935" y="344" /><mxPoint x="935" y="638" /><mxPoint x="915" y="638" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="r-emp-imv" value="מבצע" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;strokeColor=#475569;fontSize=9.5;exitX=1;exitY=0.95;entryX=1;entryY=0.18;" edge="1" parent="1" source="ent-emp" target="ent-imv">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="965" y="360" /><mxPoint x="965" y="941" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 5 (Finance: 6 Statutory Non-Transferable ◇ links total, XOR Arc, Recursive Loops) -->
+        <mxCell id="r-srv-invdoc" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;barkerDiamond=end;strokeColor=#be185d;strokeWidth=1.8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ent-srv" target="ent-invdoc"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Invoice (Mand, Non-Transferable ◇) to Customer (Opt) [XOR Leg 1] -->
+        <mxCell id="r-invdoc-cust" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=1;startArrow=ERmany;barkerDiamond=start;strokeColor=#be185d;strokeWidth=1.6;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" edge="1" parent="1" source="ent-invdoc" target="ent-cust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="1272" />
+              <mxPoint x="1205" y="1508" />
+              <mxPoint x="2430" y="1508" />
+              <mxPoint x="2430" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Invoice (Mand, Non-Transferable ◇) to ThirdPartyPayer (Opt) [XOR Leg 2] -->
+        <mxCell id="r-invdoc-payer" style="barkerEdge=1;firstHalfDashed=0;secondHalfDashed=1;startArrow=ERmany;barkerDiamond=start;strokeColor=#be185d;strokeWidth=1.6;exitX=0;exitY=0.68;entryX=1;entryY=0.65;" edge="1" parent="1" source="ent-invdoc" target="ent-payer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1232" y="1321" />
+              <mxPoint x="1232" y="1484" />
+              <mxPoint x="2405" y="1484" />
+              <mxPoint x="2405" y="541" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Barker XOR Arc crossing both mandatory legs of Invoice -->
+        <mxCell id="arc-xor-payer" value="XOR" style="curved=1;endArrow=none;startArrow=none;strokeColor=#be185d;fontColor=#be185d;fontStyle=1;fontSize=10;strokeWidth=2;labelOffsetX=-18;labelOffsetY=-6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="1264" as="sourcePoint" />
+            <mxPoint x="1272" y="1329" as="targetPoint" />
+            <Array as="points"><mxPoint x="1252" y="1296" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Invoice Recursive Optional (Credit Note to Original Invoice) -->
+        <mxCell id="r-invdoc-rec" value="חשבונית זיכוי ➔ מקור" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#be185d;fontSize=9.5;exitX=0.25;exitY=1;entryX=0.75;entryY=1;" edge="1" parent="1" source="ent-invdoc" target="ent-invdoc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1379" y="1420" />
+              <mxPoint x="1516" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Invoice (Opt) to Payment (Mand, Non-Transferable ◇) -->
+        <mxCell id="r-invdoc-pay" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=ERmany;barkerDiamond=end;strokeColor=#be185d;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-invdoc" target="ent-pay"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Payment Recursive Optional (Reversal to Original Payment) -->
+        <mxCell id="r-pay-rec" value="היפוך תשלום ➔ מקור" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=1;endArrow=ERmany;strokeColor=#be185d;fontSize=9.5;exitX=0.25;exitY=1;entryX=0.75;entryY=1;" edge="1" parent="1" source="ent-pay" target="ent-pay">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1774" y="1425" />
+              <mxPoint x="1891" y="1425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Payment (Opt) to Receipt (Mand, 1:0..1 Non-Transferable ◇) -->
+        <mxCell id="r-pay-recpt" style="barkerEdge=1;firstHalfDashed=1;secondHalfDashed=0;endArrow=none;barkerDiamond=end;strokeColor=#be185d;strokeWidth=1.8;exitX=1;exitY=0.2911;entryX=0;entryY=0.5;" edge="1" parent="1" source="ent-pay" target="ent-rec"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- MANDATORY BOTTOM 3 PANELS (Synced 1:1 with docs/04-data-model-erd.md §5) -->
+        <mxCell id="box-legend" value="&lt;b&gt;מקרא סימוני Richard Barker ERD&lt;/b&gt;&lt;br&gt;• מאפיינים: # מזהה ייחודי (UID) | * חובה (Mandatory) | o אופציונלי (NULL) — ללא טיפוסי SQL.&lt;br&gt;• חצי קו מקווקו (- - -) = צד רשות (Optional) | חצי קו רציף (───) = צד חובה (Mandatory).&lt;br&gt;• רגל עורב (-&amp;lt;) = צד הרבים (ללא סימני =, ללא עיגולים o על קווים, ללא 1:0..*).&lt;br&gt;• קו חיזוק אנכי (|-&amp;lt;) = 8 ישויות חלשות בעלות מפתח מורכב (ללא קוד רץ מלאכותי).&lt;br&gt;• מעוין חלול (◇) = קשר בלתי ניתן להעברה (Non-Transferable) — 6 קשרים רגולטוריים בלבד.&lt;br&gt;• קשת (XOR) = שיוך בלעדי באותה מנדטוריות (מסמך_חיוב ➔ לקוח/מממן; שורת_הצעת_מחיר ➔ עבודה/חלף).&lt;br&gt;• מסגרת פנימית (Box-in-Box) = ישות-על ותתי-ישויות (לקוח ➔ לקוח_פרטי / לקוח_עסקי).&lt;br&gt;• קשר רקורסיבי (לולאה אופציונלית NULL) = חשבונית זיכוי ➔ מקור, היפוך תשלום ➔ מקור.&lt;br&gt;• אפס שדות מחושבים (יתרה, סכום חשבונית, חוב, סטטוס תשלום ומשך נוכחות נגזרים בלוגיקה)." style="rounded=1;whiteSpace=wrap;html=1;align=right;verticalAlign=top;fontStyle=1;fontSize=11;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="1560" width="765" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="box-assump" value="&lt;b&gt;הנחות עבודה במודל הנתונים&lt;/b&gt;&lt;br&gt;1. לכל כרטיס טיפול קיימת בכל רגע נתון לכל היותר חשבונית מס פעילה אחת; ריבוי מסמכים&lt;br&gt;   אפשרי רק במקרה של זיכוי (חשבונית זיכוי רקורסיבית) והפקת חשבונית מתוקנת חדשה.&lt;br&gt;2. כרטיס טיפול משויך לעמדת עבודה אחת בכל רגע (FR-SRV-05); מעבר עמדות לאחר אבחון&lt;br&gt;   מתעדכן בקשר העמדה ומתועד היסטורית בישות רשומת_ביקורת.&lt;br&gt;3. גורם מממן צד ג' (ביטוח/אחריות) ממודל כישות נפרדת מלקוח כיוון שאינו בעל רכב.&lt;br&gt;4. משך_מתוכנן_דקות (בתור) ושעות_תקן_בפועל (בשורת עבודה) הם צילומי מצב קפואים למועד&lt;br&gt;   יצירתם; מחירי החיוב בפועל בחשבונית נגזרים משורות עבודה ומ-תנועת_מלאי (נטו).&lt;br&gt;5. כל הסיווגים הסגורים מנוהלים ב-11 טבלאות עזר (Lookup, §3), ונהג מורשה נשמר ישירות&lt;br&gt;   תחת רכב (הנחת KISS ללא ציי רכב) עם מפתח מורכב המאפשר הרשאה חוזרת." style="rounded=1;whiteSpace=wrap;html=1;align=right;verticalAlign=top;fontStyle=1;fontSize=11;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="850" y="1560" width="765" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="box-openq" value="&lt;b&gt;שאלות עסקיות פתוחות לבירור מול הנהלת המוסך&lt;/b&gt;&lt;br&gt;1. האם לשמור היסטוריה מלאה של כל מעברי העמדות והמכונאים באותו כרטיס טיפול&lt;br&gt;   (בישות מקשרת שיבוץ_בכרטיס), או שדי בשיבוץ העדכני + תיעוד ב-רשומת_ביקורת?&lt;br&gt;2. האם קבלה אחת עשויה לכסות מספר תשלומים משולבים באותו מעמד (1:N),&lt;br&gt;   או שמופקת קבלה נפרדת לכל רשומת תשלום (1:0..1)?&lt;br&gt;3. האם לאפשר ב-שורת_הצעת_מחיר גם שירות חיצוני חד-פעמי שאינו בקטלוג או במלאי&lt;br&gt;   (כגון שירות גרירה או חריטת בלמים אצל קבלן משנה)?&lt;br&gt;4. האם תותר קליטת_משלוח חלקית מרובה כנגד הזמנת_רכש אחת (מספר תעודות משלוח),&lt;br&gt;   ומהו סטטוס הזמנת הרכש במצב אספקה חלקית?&lt;br&gt;5. האם נדרשת היסטוריית עלות שעה לעובד (ישות טמפורלית) לדוחות P&amp;amp;L רטרואקטיביים?" style="rounded=1;whiteSpace=wrap;html=1;align=right;verticalAlign=top;fontStyle=1;fontSize=11;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1560" width="770" height="235" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
