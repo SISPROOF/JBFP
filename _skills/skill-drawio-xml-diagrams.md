@@ -51,10 +51,10 @@
 
 ### ג. מארזים (`ch03-packages.drawio`) ו-Use Case Diagram (`ch03-ucd-*.drawio`)
 * **גבול מערכת:** מלבן מסגרת (`rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=none;strokeWidth=2;`).
-* **מארז (Package):** `shape=folder;fontStyle=1;tabWidth=100;tabHeight=24;tabPosition=left;html=1;whiteSpace=wrap;`
+* **מארז (Package):** `shape=folder;fontStyle=1;tabWidth=100;tabHeight=24;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;` — מוצגים כתיקיות צהובות עצמאיות בתוך גבול המערכת, **ללא חיצים מקשרים** ביניהן.
 * **שחקן (Actor):** `shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;` (מחוץ למסגרת המערכת).
 * **Use Case ממשי:** `ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;`
-* **Use Case אבסטרקטי:** `ellipse;whiteSpace=wrap;html=1;fontStyle=2;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;` (נטוי + מסגרת מקווקוות להבחנה חזותית מיידית).
+* **Use Case אבסטרקטי:** `ellipse;whiteSpace=wrap;html=1;fontStyle=2;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;` + סטראוטיפ **`&lt;&lt;abstract&gt;&gt;`** בראש האליפסה (מעל המזהה והשם — נטוי + מסגרת מקווקוות + סטראוטיפ מפורש להבחנה חזותית מיידית גם בעברית).
 * **קשרים:**
   * `Association`: `endArrow=none;startArrow=none;html=1;` (קו רציף **ללא חץ**!).
   * `<<include>>` / `<<extend>>`: `dashed=1;endArrow=open;endSize=10;html=1;labelBackgroundColor=#ffffff;` (עם תווית `&lt;&lt;include&gt;&gt;` או `&lt;&lt;extend&gt;&gt;`).

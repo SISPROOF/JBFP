@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="896" viewBox="12 2 976 896" style="background:#ffffff;font-family:Arial,'Segoe UI',Tahoma,sans-serif;">
+<defs>
+    <marker id="arrow-classic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke" />
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+    <marker id="arrow-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+  </defs>
+<rect x="12" y="2" width="976" height="896" fill="#ffffff" />
+<rect x="40.0" y="30.0" width="580.0" height="840.0" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.4" />
+<rect x="40.0" y="30.0" width="580.0" height="36.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="330.0" y="50.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="13" font-weight="bold" font-style="normal" fill="#111827">מערכת</text>
+<rect x="620.0" y="30.0" width="340.0" height="840.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+<rect x="620.0" y="30.0" width="340.0" height="36.0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+<text x="790.0" y="50.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="13" font-weight="bold" font-style="normal" fill="#111827">מחסנאי</text>
+<path d="M 790.0 105.0 L 790.0 135.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 695.0 158.0 L 425.0 158.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 181.0 L 330.0 240.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 352.0 262.0 L 695.0 263.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 885.0 263.0 L 935.0 263.0 L 935.0 817.0 L 802.0 817.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 284.0 L 330.0 345.0" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 352.0 367.0 L 695.0 368.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 885.0 368.0 L 910.0 368.0 L 910.0 158.0 L 885.0 158.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 389.0 L 330.0 455.0" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 352.0 477.0 L 695.0 478.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 885.0 478.0 L 922.0 478.0 L 922.0 817.0 L 802.0 817.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 499.0 L 330.0 545.0" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 149.4 551.0 L 150.0 585.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 551.0 L 330.0 585.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 510.6 551.0 L 510.0 585.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 150.0 633.0 L 149.4 670.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 633.0 L 330.0 670.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 510.0 633.0 L 510.6 670.0" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 330.0 676.0 L 330.0 720.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 425.0 743.0 L 695.0 743.0" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<path d="M 790.0 766.0 L 790.0 805.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-classic)" />
+<ellipse cx="790.0" cy="95.0" rx="10.0" ry="10.0" fill="#000000" stroke="#000000" stroke-width="1.4" />
+<rect x="695.0" y="135.0" width="190.0" height="46.0" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.4" />
+<text x="790.0" y="160.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">בחירת דרישה ומסירת כמות</text>
+<rect x="695.0" y="240.0" width="190.0" height="46.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+<text x="790.0" y="265.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">קבלת חסימת כרטיס סגור</text>
+<rect x="695.0" y="345.0" width="190.0" height="46.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+<text x="790.0" y="370.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">קבלת התראת כמות שגויה</text>
+<rect x="695.0" y="455.0" width="190.0" height="46.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+<text x="790.0" y="480.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">קבלת חסימת חוסר מלאי</text>
+<rect x="695.0" y="720.0" width="190.0" height="46.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+<text x="790.0" y="745.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">קבלת אישור ויתרה מעודכנת</text>
+<ellipse cx="790.0" cy="817.0" rx="12.0" ry="12.0" fill="#ffffff" stroke="#000000" stroke-width="2" />
+<ellipse cx="790.0" cy="817.0" rx="7.4" ry="7.4" fill="#000000" stroke="#000000" stroke-width="1" />
+<rect x="235.0" y="135.0" width="190.0" height="46.0" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="330.0" y="160.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">בדיקת סטטוס כרטיס טיפול</text>
+<polygon points="330,240 352,262 330,284 308,262" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+<rect x="265.6" y="215.2" width="128.8" height="20.9" rx="4" fill="#ffffff" fill-opacity="0.94" />
+<text x="330.0" y="226.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">כרטיס הטיפול פתוח?</text>
+<polygon points="330,345 352,367 330,389 308,367" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+<rect x="268.8" y="320.1" width="122.5" height="20.9" rx="4" fill="#ffffff" fill-opacity="0.94" />
+<text x="330.0" y="331.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">כמות ניפוק תקינה?</text>
+<polygon points="330,455 352,477 330,499 308,477" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+<rect x="252.8" y="430.1" width="154.4" height="20.9" rx="4" fill="#ffffff" fill-opacity="0.94" />
+<text x="330.0" y="441.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">מק&quot;ט פעיל ויתרה מספקת?</text>
+<rect x="120.0" y="545.0" width="420.0" height="6.0" rx="0" fill="#000000" stroke="#000000" stroke-width="1.4" />
+<rect x="70.0" y="585.0" width="160.0" height="48.0" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="150.0" y="603.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">גריעת יתרה ותנועה</text>
+<text x="150.0" y="618.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">&lt;&lt;UC-ABS-06&gt;&gt;</text>
+<rect x="250.0" y="585.0" width="160.0" height="48.0" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="330.0" y="611.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">עדכון או סגירת דרישת חלפים</text>
+<rect x="430.0" y="585.0" width="160.0" height="48.0" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="510.0" y="611.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">שיוך חלף וקיבוע מחיר</text>
+<rect x="120.0" y="670.0" width="420.0" height="6.0" rx="0" fill="#000000" stroke="#000000" stroke-width="1.4" />
+<rect x="235.0" y="720.0" width="190.0" height="46.0" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4" />
+<text x="330.0" y="745.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="normal" font-style="normal" fill="#111827">הפקת אישור ניפוק</text>
+<rect x="489.8" y="245.5" width="67.4" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="523.5" y="255.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#dc2626">[לא — E1]</text>
+<rect x="308.0" y="297.5" width="44.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="330.0" y="307.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#16a34a">[כן]</text>
+<rect x="489.8" y="350.5" width="67.4" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="523.5" y="360.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#dc2626">[לא — E2]</text>
+<rect x="308.0" y="405.0" width="44.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="330.0" y="415.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#16a34a">[כן]</text>
+<rect x="489.8" y="460.5" width="67.4" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="523.5" y="470.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#dc2626">[לא — E3]</text>
+<rect x="308.0" y="505.0" width="44.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="330.0" y="515.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="bold" fill="#16a34a">[כן]</text>
+</svg>

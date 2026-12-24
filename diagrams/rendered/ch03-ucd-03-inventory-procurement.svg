@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="766" viewBox="12 -8 1300 766" style="background:#ffffff;font-family:Arial,'Segoe UI',Tahoma,sans-serif;">
+<defs>
+    <marker id="arrow-classic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke" />
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+    <marker id="arrow-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+  </defs>
+<rect x="12" y="-8" width="1300" height="766" fill="#ffffff" />
+<rect x="210.0" y="20.0" width="900.0" height="710.0" rx="0" fill="none" stroke="#1e3a8a" stroke-width="2" />
+<text x="660.0" y="44.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="14" font-weight="bold" font-style="normal" fill="#111827">מערכת מוסך &quot;הכוכב&quot; — מארזים PKG-06..08: מלאי, ספקים ורכש</text>
+<path d="M 128.0 210.0 L 307.5 130.4" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 128.0 210.0 L 254.1 204.2" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 128.0 210.0 L 290.7 266.4" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 128.0 210.0 L 323.2 357.0" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 128.0 550.0 L 250.0 554.0" fill="none" stroke="#7c3aed" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 994.3 125.1" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 1150.0 185.0 L 1150.0 58.0 L 365.0 58.0 L 365.0 80.0" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 1038.9 193.6" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 1028.7 246.3" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 988.6 318.1" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 969.0 406.2" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 210.0 L 1150.0 250.0 L 1150.0 695.0 L 365.0 695.0 L 365.0 583.0" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 510.0 L 1043.8 528.3" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 1196.0 510.0 L 990.3 613.3" fill="none" stroke="#334155" stroke-width="1.4" />
+<path d="M 434.6 218.5 L 570.2 260.4" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 479.9 286.2 L 525.0 285.9" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 432.6 360.5 L 575.8 310.8" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 887.4 407.4 L 705.6 313.7" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 410.9 410.6 L 600.8 520.5" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 877.9 455.4 L 714.6 522.5" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 821.8 541.8 L 773.2 543.8" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<path d="M 865.4 615.5 L 728.3 573.2" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)" />
+<circle cx="1222.0" cy="191.7" r="9.7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="201.4" x2="1222.0" y2="226.2" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1202.2" y1="210.9" x2="1241.8" y2="210.9" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="226.2" x2="1205.3" y2="246.0" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="226.2" x2="1238.7" y2="246.0" stroke="#1e3a8a" stroke-width="1.8" />
+<text x="1222.0" y="264.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">מנהל מחסן</text>
+<circle cx="1222.0" cy="491.7" r="9.7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="501.4" x2="1222.0" y2="526.2" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1202.2" y1="510.9" x2="1241.8" y2="510.9" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="526.2" x2="1205.3" y2="546.0" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="1222.0" y1="526.2" x2="1238.7" y2="546.0" stroke="#1e3a8a" stroke-width="1.8" />
+<text x="1222.0" y="564.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">מנהל מוסך</text>
+<circle cx="102.0" cy="191.7" r="9.7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="102.0" y1="201.4" x2="102.0" y2="226.2" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="82.2" y1="210.9" x2="121.8" y2="210.9" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="102.0" y1="226.2" x2="85.3" y2="246.0" stroke="#1e3a8a" stroke-width="1.8" />
+<line x1="102.0" y1="226.2" x2="118.7" y2="246.0" stroke="#1e3a8a" stroke-width="1.8" />
+<text x="102.0" y="264.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">מחסנאי</text>
+<circle cx="102.0" cy="531.7" r="9.7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+<line x1="102.0" y1="541.4" x2="102.0" y2="566.2" stroke="#7c3aed" stroke-width="1.8" />
+<line x1="82.2" y1="550.9" x2="121.8" y2="550.9" stroke="#7c3aed" stroke-width="1.8" />
+<line x1="102.0" y1="566.2" x2="85.3" y2="586.0" stroke="#7c3aed" stroke-width="1.8" />
+<line x1="102.0" y1="566.2" x2="118.7" y2="586.0" stroke="#7c3aed" stroke-width="1.8" />
+<text x="102.0" y="604.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">מתזמן תקופתי</text>
+<ellipse cx="365.0" cy="107.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="365.0" y="109.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-44: הצגת דרישות חלפים פתוחות</text>
+<ellipse cx="365.0" cy="197.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="365.0" y="199.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-45: ניפוק חלף לכרטיס טיפול</text>
+<ellipse cx="365.0" cy="287.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="365.0" y="289.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-46: רישום החזרת חלף למלאי</text>
+<ellipse cx="365.0" cy="384.0" rx="115.0" ry="29.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="365.0" y="378.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-61: קליטת משלוח חלפים</text>
+<text x="365.0" y="393.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">מול הזמנת רכש</text>
+<ellipse cx="365.0" cy="554.0" rx="115.0" ry="29.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="365.0" y="548.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-60: הפקת דוח חוסרי מלאי</text>
+<text x="365.0" y="563.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">מתחת לסף מינימום</text>
+<ellipse cx="935.0" cy="102.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="104.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-40: הגדרת מק&quot;ט חלף חדש</text>
+<ellipse cx="935.0" cy="182.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="184.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-50: הקמת כרטיס ספק חדש</text>
+<ellipse cx="935.0" cy="262.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="264.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-54: יצירת טיוטת הזמנת רכש</text>
+<ellipse cx="935.0" cy="342.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="344.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-58: אישור הזמנת רכש תקנית</text>
+<ellipse cx="935.0" cy="432.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="434.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-48: רישום גריעת פחת או נזק</text>
+<ellipse cx="935.0" cy="537.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="539.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-49: אישור/דחיית גריעת פחת חריגה</text>
+<ellipse cx="935.0" cy="637.0" rx="115.0" ry="27.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4" />
+<text x="935.0" y="639.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="normal" fill="#111827">UC-59: אישור/דחיית הזמנת רכש חריגה</text>
+<ellipse cx="650.0" cy="285.0" rx="125.0" ry="32.0" fill="#f5f5f5" stroke="#666666" stroke-width="1.4" stroke-dasharray="6,4" />
+<text x="650.0" y="279.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="italic" fill="#111827">&lt;&lt;abstract&gt;&gt;</text>
+<text x="650.0" y="294.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="italic" fill="#111827">UC-ABS-06: רישום תנועת מלאי ועדכון יתרה</text>
+<ellipse cx="650.0" cy="549.0" rx="125.0" ry="31.0" fill="#f5f5f5" stroke="#666666" stroke-width="1.4" stroke-dasharray="6,4" />
+<text x="650.0" y="543.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="italic" fill="#111827">&lt;&lt;abstract&gt;&gt;</text>
+<text x="650.0" y="558.7" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="11" font-weight="normal" font-style="italic" fill="#111827">UC-ABS-01: תיעוד פעולה ביומן ביקורת</text>
+<rect x="465.6" y="223.4" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="502.4" y="232.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#0369a1">&lt;&lt;include&gt;&gt;</text>
+<rect x="465.7" y="270.0" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="502.5" y="279.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#0369a1">&lt;&lt;include&gt;&gt;</text>
+<rect x="467.4" y="319.6" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="504.2" y="328.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#0369a1">&lt;&lt;include&gt;&gt;</text>
+<rect x="759.7" y="344.5" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="796.5" y="353.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#0369a1">&lt;&lt;include&gt;&gt;</text>
+<rect x="469.1" y="449.5" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="505.9" y="458.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#1f2937">&lt;&lt;include&gt;&gt;</text>
+<rect x="759.5" y="473.0" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="796.3" y="482.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#1f2937">&lt;&lt;include&gt;&gt;</text>
+<rect x="760.7" y="526.8" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="797.5" y="535.8" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#1f2937">&lt;&lt;include&gt;&gt;</text>
+<rect x="760.0" y="578.3" width="73.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.95" />
+<text x="796.8" y="587.3" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="10" font-weight="normal" fill="#1f2937">&lt;&lt;include&gt;&gt;</text>
+</svg>

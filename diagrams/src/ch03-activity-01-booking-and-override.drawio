@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch03-ad-01" name="AD-01: קביעת תור ובקרת חריגת קיבולת (UC-14)">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Swimlanes (RTL: Right = Service Rep / Work Manager, Center = System, Left = Work Manager Override) -->
+        <mxCell id="lane-wm" value="&lt;b&gt;מנהל עבודה (חריגת קיבולת)&lt;/b&gt;" style="swimlane;startSize=36;horizontal=1;html=1;whiteSpace=wrap;fontStyle=1;fontSize=13;fillColor=#fef3c7;swimlaneFillColor=#fffbeb;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="350" height="960" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-sys" value="&lt;b&gt;מערכת&lt;/b&gt;" style="swimlane;startSize=36;horizontal=1;html=1;whiteSpace=wrap;fontStyle=1;fontSize=13;fillColor=#e0e7ff;swimlaneFillColor=#f8fafc;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="390" y="30" width="400" height="960" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-rep" value="&lt;b&gt;נציג שירות / מנהל עבודה&lt;/b&gt;" style="swimlane;startSize=36;horizontal=1;html=1;whiteSpace=wrap;fontStyle=1;fontSize=13;fillColor=#dbeafe;swimlaneFillColor=#f0f9ff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="790" y="30" width="370" height="960" as="geometry" />
+        </mxCell>
+
+        <!-- Right Lane (Initiator: Service Rep / Work Manager) -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="lane-rep">
+          <mxGeometry x="155" y="55" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rep-1" value="מסירת פרטי רכב ומועד" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;" vertex="1" parent="lane-rep">
+          <mxGeometry x="70" y="105" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rep-err1" value="קבלת התראת נתונים שגויים" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-rep">
+          <mxGeometry x="70" y="210" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-fix1" value="לתקן נתונים?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-rep">
+          <mxGeometry x="143" y="305" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rep-err2" value="קבלת מועדים חלופיים פנויים" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-rep">
+          <mxGeometry x="70" y="455" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-alt" value="נבחר מועד חלופי?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-rep">
+          <mxGeometry x="143" y="560" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rep-ok" value="קבלת אישור ומספר תור" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="lane-rep">
+          <mxGeometry x="70" y="790" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="end-rep" value="" style="ellipse;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="lane-rep">
+          <mxGeometry x="153" y="885" width="24" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Center Lane (System) -->
+        <mxCell id="a-sys-1" value="אימות נתונים ומועד פעילות" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="105" y="105" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-valid" value="נתונים ומועד תקינים?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="178" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-sys-2" value="בדיקת קיבולת ושריון&lt;br&gt;&amp;lt;&amp;lt;UC-ABS-02&amp;gt;&amp;gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="105" y="305" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-cap" value="קיימת קיבולת עמדות פנויה?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="178" y="405" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-role" value="מבצע בהרשאת מנהל עבודה?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="68" y="495" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-sys-std" value="שמירת תור במשבצת משוריינת" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="195" y="615" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-reason" value="נמסר נימוק חובה?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="68" y="695" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-sys-ovr" value="שמירת חריגה וביקורת&lt;br&gt;&amp;lt;&amp;lt;UC-ABS-01&amp;gt;&amp;gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="105" y="790" width="190" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Left Lane (Work Manager Override) -->
+        <mxCell id="a-wm-1" value="אישור חריגה ומסירת נימוק" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontSize=12;" vertex="1" parent="lane-wm">
+          <mxGeometry x="95" y="555" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wm-err3" value="קבלת התראת חובת נימוק" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-wm">
+          <mxGeometry x="95" y="645" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-fix3" value="להשלים נימוק?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-wm">
+          <mxGeometry x="168" y="720" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wm-ok" value="קבלת אישור תור חריג" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="lane-wm">
+          <mxGeometry x="95" y="790" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="end-wm" value="" style="ellipse;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="lane-wm">
+          <mxGeometry x="178" y="885" width="24" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Control Flow Edges -->
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="start" target="a-rep-1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-rep-1" target="a-sys-1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-sys-1" target="dec-valid"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- E1 Retry or Cancel -->
+        <mxCell id="e4-no" value="[לא — E1]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-valid" target="a-rep-err1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4-dec" style="endArrow=classic;html=1;strokeColor=#dc2626;" edge="1" parent="1" source="a-rep-err1" target="dec-fix1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#2563eb;fontColor=#2563eb;fontStyle=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="dec-fix1" target="a-rep-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1095" y="357" /><mxPoint x="1095" y="158" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e4-cancel" value="[לא]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.8;entryX=1;entryY=0.5;" edge="1" parent="1" source="dec-fix1" target="end-rep">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1135" y="370" /><mxPoint x="1135" y="927" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Capacity Check -->
+        <mxCell id="e5-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-valid" target="a-sys-2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-sys-2" target="dec-cap"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Standard Booking -->
+        <mxCell id="e7-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-cap" target="a-sys-std">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="680" y="457" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e7-std-ok" style="endArrow=classic;html=1;strokeColor=#16a34a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-sys-std" target="a-rep-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="668" /><mxPoint x="820" y="843" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e-rep-end" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-rep-ok" target="end-rep"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Overload Role Check & E2 Retry/Exit -->
+        <mxCell id="e8-no" value="[לא]" style="endArrow=classic;html=1;strokeColor=#d97706;fontColor=#d97706;fontStyle=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-cap" target="dec-role">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="480" y="457" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e9-no" value="[לא — E2]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-role" target="a-rep-err2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="760" y="547" /><mxPoint x="760" y="508" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e9-dec" style="endArrow=classic;html=1;strokeColor=#dc2626;" edge="1" parent="1" source="a-rep-err2" target="dec-alt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9-retry" value="[כן]" style="endArrow=classic;html=1;strokeColor=#2563eb;fontColor=#2563eb;fontStyle=1;exitX=1;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="dec-alt" target="a-rep-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1075" y="612" /><mxPoint x="1075" y="170" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e9-end" value="[לא]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=0.5;exitY=1;entryX=1;entryY=0.3;" edge="1" parent="1" source="dec-alt" target="end-rep">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="955" y="750" /><mxPoint x="1110" y="750" /><mxPoint x="1110" y="920" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Work Manager Override & E3 Retry/Cancel -->
+        <mxCell id="e10-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#d97706;fontColor=#d97706;fontStyle=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="dec-role" target="a-wm-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="360" y="547" /><mxPoint x="360" y="608" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="endArrow=classic;html=1;strokeColor=#334155;exitX=1;exitY=0.7;entryX=0.5;entryY=0;" edge="1" parent="1" source="a-wm-1" target="dec-reason">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="480" y="617" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e12-no" value="[לא — E3]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="dec-reason" target="a-wm-err3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="360" y="747" /><mxPoint x="360" y="698" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e12-dec" style="endArrow=classic;html=1;strokeColor=#dc2626;" edge="1" parent="1" source="a-wm-err3" target="dec-fix3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12-back" value="[כן]" style="endArrow=classic;html=1;strokeColor=#d97706;fontColor=#d97706;fontStyle=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-fix3" target="a-wm-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="90" y="772" /><mxPoint x="90" y="608" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e12-cancel" value="[לא]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=0;exitY=0.8;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-fix3" target="end-wm">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="65" y="784" /><mxPoint x="65" y="927" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e13-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-reason" target="a-sys-ovr">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="480" y="790" /><mxPoint x="590" y="790" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e14-ok" style="endArrow=classic;html=1;strokeColor=#16a34a;" edge="1" parent="1" source="a-sys-ovr" target="a-wm-ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15-end" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-wm-ok" target="end-wm"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

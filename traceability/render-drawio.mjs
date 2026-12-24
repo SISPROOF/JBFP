@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * Deterministic Draw.io XML (.drawio) -> Clean SVG Renderer (RTL Hebrew aware)
+ * Deterministic Draw.io XML (.drawio) -> Clean SVG Renderer (RTL Hebrew + UML aware)
+ * Supports: Process Tree, Context Diagram, UML Package (folder), UML Actor (stickman),
+ * Use Case (solid/dashed ellipse), Activity Diagram (swimlane, Initial/Final doubleEllipse,
+ * Action, Decision rhombus with top label, Fork/Join bar), and clean orthogonal/straight edges.
+ *
  * Usage: node traceability/render-drawio.mjs [file1.drawio ...]
  * If no args provided, renders all diagrams/src/*.drawio to diagrams/rendered/*.svg
  */
@@ -47,23 +51,22 @@ function parseStyle(styleStr = '') {
 }
 
 function extractLines(rawVal = '') {
+  // Step 1: Decode XML attribute once (reveals HTML tags like <br>, <b>, <i> while keeping &lt;&lt; as literal entities)
   let text = decodeXml(rawVal);
-  // Decode second level when Draw.io stores HTML-encoded entities inside value="..."
-  if (text.includes('&quot;') || text.includes('&lt;') || text.includes('&amp;')) {
-    text = decodeXml(text);
-  }
   const hasBold = /<b>/i.test(text);
   const hasItalic = /<i>/i.test(text);
+  // Step 2: Strip ONLY genuine HTML formatting tags (never strip literal <<stereotype>> text!)
   text = text
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/div>/gi, '\n')
-    .replace(/<[^>]+>/g, '');
+    .replace(/<\/?(?:b|i|u|div|span|p|font|strong|em)\b[^>]*>/gi, '');
+  // Step 3: Now decode literal text entities (&lt; -> <, &gt; -> >, &quot; -> ", &amp; -> &)
+  text = decodeXml(text);
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   return { lines, hasBold, hasItalic };
 }
 
 function parseDrawio(xml) {
-  // Hard XML check: forbid -- inside comments
   const commentRe = /<!--([\s\S]*?)-->/g;
   let cm;
   while ((cm = commentRe.exec(xml)) !== null) {
@@ -118,34 +121,62 @@ function parseDrawio(xml) {
 
 function computeAnchor(node, targetPt, exitX, exitY) {
   const { x, y, w, h } = node.geom;
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+
   if (exitX !== undefined && exitY !== undefined) {
-    const px = x + w * parseFloat(exitX);
-    const py = y + h * parseFloat(exitY);
+    const ex = parseFloat(exitX);
+    const ey = parseFloat(exitY);
+    const px = x + w * ex;
+    const py = y + h * ey;
+
     if (node.style.ellipse) {
-      const cx = x + w / 2;
-      const cy = y + h / 2;
+      // Exact top/bottom/left/right or projection onto ellipse boundary
+      if (Math.abs(ex - 0.5) < 1e-3 && (ey === 0 || ey === 1)) return { x: cx, y: py };
+      if (Math.abs(ey - 0.5) < 1e-3 && (ex === 0 || ex === 1)) return { x: px, y: cy };
       const rx = w / 2;
       const ry = h / 2;
-      const clampedY = Math.max(y + 12, Math.min(y + h - 12, py));
-      const normY = (clampedY - cy) / ry;
-      const xOff = rx * Math.sqrt(Math.max(0, 1 - normY * normY));
-      return { x: px >= cx ? cx + xOff : cx - xOff, y: clampedY };
+      if (node.style.perimeter === 'ellipsePerimeter' && (ex === 0 || ex === 1)) {
+        const clampedY = Math.max(y + 12, Math.min(y + h - 12, py));
+        const normY = (clampedY - cy) / ry;
+        const xOff = rx * Math.sqrt(Math.max(0, 1 - normY * normY));
+        return { x: px >= cx ? cx + xOff : cx - xOff, y: clampedY };
+      }
+      const angle = Math.atan2((py - cy) / ry, (px - cx) / rx);
+      return { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+    }
+    if (node.style.rhombus) {
+      if (ex === 0.5 && ey === 0) return { x: cx, y };
+      if (ex === 0.5 && ey === 1) return { x: cx, y: y + h };
+      if (ex === 0 && ey === 0.5) return { x, y: cy };
+      if (ex === 1 && ey === 0.5) return { x: x + w, y: cy };
     }
     return { x: px, y: py };
   }
-  const cx = x + w / 2;
-  const cy = y + h / 2;
+
   const dx = targetPt.x - cx;
   const dy = targetPt.y - cy;
 
   if (node.style.ellipse) {
-    // Intersect horizontal/vertical ray cleanly with ellipse boundary
     const rx = w / 2;
     const ry = h / 2;
-    const clampedY = Math.max(y + 12, Math.min(y + h - 12, targetPt.y));
-    const normY = (clampedY - cy) / ry;
-    const xOff = rx * Math.sqrt(Math.max(0, 1 - normY * normY));
-    return { x: dx >= 0 ? cx + xOff : cx - xOff, y: clampedY };
+    if (node.style.perimeter === 'ellipsePerimeter') {
+      const clampedY = Math.max(y + 12, Math.min(y + h - 12, targetPt.y));
+      const normY = (clampedY - cy) / ry;
+      const xOff = rx * Math.sqrt(Math.max(0, 1 - normY * normY));
+      return { x: dx >= 0 ? cx + xOff : cx - xOff, y: clampedY };
+    }
+    const angle = Math.atan2(dy / ry, dx / rx);
+    return { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+  }
+
+  if (node.style.rhombus) {
+    if (Math.abs(dx) >= Math.abs(dy)) return { x: dx >= 0 ? x + w : x, y: cy };
+    return { x: cx, y: dy >= 0 ? y + h : y };
+  }
+
+  if (node.style.shape === 'umlActor') {
+    return { x: dx >= 0 ? x + w + 4 : x - 4, y: cy - 4 };
   }
 
   if (Math.abs(dx) > Math.abs(dy)) {
@@ -154,9 +185,110 @@ function computeAnchor(node, targetPt, exitX, exitY) {
   return { x: Math.max(x + 8, Math.min(x + w - 8, targetPt.x)), y: dy >= 0 ? y + h : y };
 }
 
+function isContainerVertex(v) {
+  return Boolean(v.style.swimlane || (v.style.fillColor === 'none' && v.style.verticalAlign === 'top'));
+}
+
+function drawVertex(v, g, svgParts) {
+  const fill = v.style.fillColor === 'none' ? 'none' : (v.style.fillColor || '#ffffff');
+  const stroke = v.style.strokeColor === 'none' ? 'none' : (v.style.strokeColor || '#334155');
+  const sw = v.style.strokeWidth || '1.4';
+  const dash = v.style.dashed === '1' ? ' stroke-dasharray="6,4"' : '';
+
+  if (v.style.shape === 'umlActor') {
+    const cx = g.x + g.w / 2;
+    const headR = Math.min(g.w, g.h) * 0.22;
+    const headY = g.y + headR + 2;
+    const neckY = headY + headR;
+    const armY = neckY + g.h * 0.14;
+    const hipY = g.y + g.h * 0.68;
+    const legY = g.y + g.h - 2;
+    const armSpan = g.w * 0.45;
+    const legSpan = g.w * 0.38;
+    const actorStroke = v.style.strokeColor || '#1e3a8a';
+    const actorFill = v.style.fillColor || '#eff6ff';
+    svgParts.push(`<circle cx="${cx.toFixed(1)}" cy="${headY.toFixed(1)}" r="${headR.toFixed(1)}" fill="${actorFill}" stroke="${actorStroke}" stroke-width="1.8" />`);
+    svgParts.push(`<line x1="${cx.toFixed(1)}" y1="${neckY.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${hipY.toFixed(1)}" stroke="${actorStroke}" stroke-width="1.8" />`);
+    svgParts.push(`<line x1="${(cx - armSpan).toFixed(1)}" y1="${armY.toFixed(1)}" x2="${(cx + armSpan).toFixed(1)}" y2="${armY.toFixed(1)}" stroke="${actorStroke}" stroke-width="1.8" />`);
+    svgParts.push(`<line x1="${cx.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${(cx - legSpan).toFixed(1)}" y2="${legY.toFixed(1)}" stroke="${actorStroke}" stroke-width="1.8" />`);
+    svgParts.push(`<line x1="${cx.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${(cx + legSpan).toFixed(1)}" y2="${legY.toFixed(1)}" stroke="${actorStroke}" stroke-width="1.8" />`);
+  } else if (v.style.shape === 'folder') {
+    const tabW = parseFloat(v.style.tabWidth || '90');
+    const tabH = parseFloat(v.style.tabHeight || '22');
+    const d = [
+      `M ${g.x} ${g.y + tabH}`,
+      `L ${g.x} ${g.y}`,
+      `L ${g.x + tabW} ${g.y}`,
+      `L ${g.x + tabW + 8} ${g.y + tabH}`,
+      `L ${g.x + g.w} ${g.y + tabH}`,
+      `L ${g.x + g.w} ${g.y + g.h}`,
+      `L ${g.x} ${g.y + g.h} Z`
+    ].join(' ');
+    svgParts.push(`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
+    svgParts.push(`<line x1="${g.x}" y1="${g.y + tabH}" x2="${g.x + g.w}" y2="${g.y + tabH}" stroke="${stroke}" stroke-width="${sw}" />`);
+  } else if (v.style.swimlane) {
+    const startSize = parseFloat(v.style.startSize || '34');
+    const headerFill = v.style.fillColor || '#e2e8f0';
+    const bodyFill = v.style.swimlaneFillColor || '#f8fafc';
+    svgParts.push(`<rect x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${g.h.toFixed(1)}" fill="${bodyFill}" stroke="${stroke}" stroke-width="${sw}" />`);
+    svgParts.push(`<rect x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${startSize.toFixed(1)}" fill="${headerFill}" stroke="${stroke}" stroke-width="${sw}" />`);
+  } else if (v.style.shape === 'doubleEllipse') {
+    const cx = g.x + g.w / 2;
+    const cy = g.y + g.h / 2;
+    const rx = g.w / 2;
+    const ry = g.h / 2;
+    svgParts.push(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#ffffff" stroke="${stroke}" stroke-width="2" />`);
+    svgParts.push(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(rx * 0.62).toFixed(1)}" ry="${(ry * 0.62).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1" />`);
+  } else if (v.style.ellipse) {
+    svgParts.push(`<ellipse cx="${(g.x + g.w / 2).toFixed(1)}" cy="${(g.y + g.h / 2).toFixed(1)}" rx="${(g.w / 2).toFixed(1)}" ry="${(g.h / 2).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
+  } else if (v.style.rhombus) {
+    const cx = g.x + g.w / 2, cy = g.y + g.h / 2;
+    svgParts.push(`<polygon points="${cx},${g.y} ${g.x + g.w},${cy} ${cx},${g.y + g.h} ${g.x},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
+  } else if (!v.style.text) {
+    const rx = v.style.rounded === '1' ? '8' : '0';
+    svgParts.push(`<rect x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${g.h.toFixed(1)}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
+  }
+
+  if (v.value) {
+    const { lines, hasBold, hasItalic } = extractLines(v.value);
+    const fs = parseFloat(v.style.fontSize || '12');
+    const fontColor = v.style.fontColor || '#111827';
+    const fw = (v.style.fontStyle === '1' || hasBold) ? 'bold' : 'normal';
+    const fi = (v.style.fontStyle === '2') ? 'italic' : 'normal';
+    const lh = fs * 1.35;
+    const totalH = lines.length * lh;
+    const cx = g.x + g.w / 2;
+
+    let startY = g.y + (g.h - totalH) / 2 + fs * 0.88;
+    if (v.style.shape === 'umlActor' || v.style.verticalLabelPosition === 'bottom') {
+      startY = g.y + g.h + fs + 4;
+    } else if (v.style.verticalLabelPosition === 'top') {
+      startY = g.y - totalH + fs * 0.65 - 6;
+      // Add subtle white pill behind top decision label
+      const maxChars = Math.max(...lines.map(l => l.length));
+      const pillW = Math.max(70, maxChars * (fs * 0.58) + 14);
+      const pillH = totalH + 6;
+      svgParts.push(`<rect x="${(cx - pillW / 2).toFixed(1)}" y="${(g.y - pillH - 4).toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH.toFixed(1)}" rx="4" fill="#ffffff" fill-opacity="0.94" />`);
+    } else if (v.style.swimlane) {
+      const startSize = parseFloat(v.style.startSize || '34');
+      startY = g.y + (startSize - totalH) / 2 + fs * 0.88;
+    } else if (v.style.shape === 'folder') {
+      const tabH = parseFloat(v.style.tabHeight || '22');
+      startY = g.y + tabH + ((g.h - tabH) - totalH) / 2 + fs * 0.88;
+    } else if (v.style.verticalAlign === 'top') {
+      startY = g.y + fs + 10;
+    }
+
+    lines.forEach((line, idx) => {
+      const lineItalic = (idx > 0 && hasItalic) ? 'italic' : fi;
+      const lineWeight = (idx > 0 && hasItalic && !v.style.fontStyle) ? 'normal' : fw;
+      svgParts.push(`<text x="${cx.toFixed(1)}" y="${(startY + idx * lh).toFixed(1)}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="${fs}" font-weight="${lineWeight}" font-style="${lineItalic}" fill="${fontColor}">${escapeXml(line)}</text>`);
+    });
+  }
+}
+
 function renderSvg(cells) {
   const byId = new Map(cells.map(c => [c.id, c]));
-  // Compute absolute coordinates for child vertices
   const absGeom = new Map();
   function getAbs(cell) {
     if (absGeom.has(cell.id)) return absGeom.get(cell.id);
@@ -181,10 +313,10 @@ function renderSvg(cells) {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const v of vertices) {
     const g = getAbs(v);
-    minX = Math.min(minX, g.x);
-    minY = Math.min(minY, g.y);
-    maxX = Math.max(maxX, g.x + g.w);
-    maxY = Math.max(maxY, g.y + g.h);
+    minX = Math.min(minX, g.x - (v.style.shape === 'umlActor' ? 40 : 0));
+    minY = Math.min(minY, g.y - (v.style.verticalLabelPosition === 'top' ? 30 : 0));
+    maxX = Math.max(maxX, g.x + g.w + (v.style.shape === 'umlActor' ? 40 : 0));
+    maxY = Math.max(maxY, g.y + g.h + (v.style.shape === 'umlActor' || v.style.verticalLabelPosition === 'bottom' ? 34 : 0));
   }
   for (const e of edges) {
     for (const p of e.points) {
@@ -211,13 +343,19 @@ function renderSvg(cells) {
     <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
     </marker>
-    <marker id="arrow-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.4" />
+    <marker id="arrow-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.5" />
     </marker>
   </defs>`);
   svgParts.push(`<rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="#ffffff" />`);
 
-  // Draw edges first (behind nodes)
+  // Layer 1: Containers (swimlanes, system boundaries)
+  for (const v of vertices.filter(isContainerVertex)) {
+    drawVertex(v, getAbs(v), svgParts);
+  }
+
+  // Layer 2: Edge lines (and collect edge labels for Layer 4)
+  const edgeLabels = [];
   for (const e of edges) {
     const src = byId.get(e.source);
     const tgt = byId.get(e.target);
@@ -247,57 +385,28 @@ function renderSvg(cells) {
 
     if (e.value) {
       const { lines } = extractLines(e.value);
-      // Place label at midpoint of the longest horizontal segment
       let bestSeg = { p1: pts[0], p2: pts[pts.length - 1], len: 0 };
       for (let i = 0; i < pts.length - 1; i++) {
         const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
         if (len > bestSeg.len) bestSeg = { p1: pts[i], p2: pts[i + 1], len };
       }
-      const lx = (bestSeg.p1.x + bestSeg.p2.x) / 2;
-      const ly = (bestSeg.p1.y + bestSeg.p2.y) / 2 - 8;
+      const lx = (bestSeg.p1.x + bestSeg.p2.x) / 2 + parseFloat(e.style.labelOffsetX || '0');
+      const ly = (bestSeg.p1.y + bestSeg.p2.y) / 2 - 7 + parseFloat(e.style.labelOffsetY || '0');
       const fs = parseFloat(e.style.fontSize || '11');
       const labelText = lines.join(' ');
-      const estW = Math.max(80, labelText.length * (fs * 0.56) + 14);
-      svgParts.push(`<rect x="${(lx - estW / 2).toFixed(1)}" y="${(ly - fs + 1).toFixed(1)}" width="${estW.toFixed(1)}" height="${(fs + 5).toFixed(1)}" rx="3" fill="#ffffff" fill-opacity="0.94" />`);
-      svgParts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="${fs}" fill="#1f2937">${escapeXml(labelText)}</text>`);
+      const estW = Math.max(44, labelText.length * (fs * 0.56) + 12);
+      edgeLabels.push(`<rect x="${(lx - estW / 2).toFixed(1)}" y="${(ly - fs + 1).toFixed(1)}" width="${estW.toFixed(1)}" height="${(fs + 5).toFixed(1)}" rx="3" fill="#ffffff" fill-opacity="0.95" />`);
+      edgeLabels.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="${fs}" font-weight="${e.style.fontStyle === '1' ? 'bold' : 'normal'}" fill="${e.style.fontColor || '#1f2937'}">${escapeXml(labelText)}</text>`);
     }
   }
 
-  // Draw vertices
-  for (const v of vertices) {
-    const g = getAbs(v);
-    const fill = v.style.fillColor === 'none' ? 'none' : (v.style.fillColor || '#ffffff');
-    const stroke = v.style.strokeColor || '#334155';
-    const sw = v.style.strokeWidth || '1.4';
-    const dash = v.style.dashed === '1' ? ' stroke-dasharray="6,4"' : '';
-
-    if (v.style.ellipse) {
-      svgParts.push(`<ellipse cx="${(g.x + g.w / 2).toFixed(1)}" cy="${(g.y + g.h / 2).toFixed(1)}" rx="${(g.w / 2).toFixed(1)}" ry="${(g.h / 2).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
-    } else if (v.style.rhombus) {
-      const cx = g.x + g.w / 2, cy = g.y + g.h / 2;
-      svgParts.push(`<polygon points="${cx},${g.y} ${g.x + g.w},${cy} ${cx},${g.y + g.h} ${g.x},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
-    } else {
-      const rx = v.style.rounded === '1' ? '8' : '0';
-      svgParts.push(`<rect x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${g.h.toFixed(1)}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} />`);
-    }
-
-    if (v.value) {
-      const { lines, hasBold, hasItalic } = extractLines(v.value);
-      const fs = parseFloat(v.style.fontSize || '12');
-      const fontColor = v.style.fontColor || '#111827';
-      const fw = (v.style.fontStyle === '1' || hasBold) ? 'bold' : 'normal';
-      const fi = (v.style.fontStyle === '2') ? 'italic' : 'normal';
-      const lh = fs * 1.35;
-      const totalH = lines.length * lh;
-      const startY = g.y + (g.h - totalH) / 2 + fs * 0.88;
-      const cx = g.x + g.w / 2;
-      lines.forEach((line, idx) => {
-        const lineItalic = (idx > 0 && hasItalic) ? 'italic' : fi;
-        const lineWeight = (idx > 0 && hasItalic && !v.style.fontStyle) ? 'normal' : fw;
-        svgParts.push(`<text x="${cx.toFixed(1)}" y="${(startY + idx * lh).toFixed(1)}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="${fs}" font-weight="${lineWeight}" font-style="${lineItalic}" fill="${fontColor}">${escapeXml(line)}</text>`);
-      });
-    }
+  // Layer 3: Regular vertices
+  for (const v of vertices.filter(x => !isContainerVertex(x))) {
+    drawVertex(v, getAbs(v), svgParts);
   }
+
+  // Layer 4: Edge labels on top
+  svgParts.push(...edgeLabels);
 
   svgParts.push('</svg>');
   return svgParts.join('\n');
