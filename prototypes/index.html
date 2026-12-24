@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מוסך "הכוכב" — אב-טיפוס פונקציונלי (UI/UX)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent RTL Navigation Sidebar (6 Core Screens — Miller's Law 7±2) -->
+    <aside class="sidebar" aria-label="ניווט ראשי במערכת">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">★</div>
+        <div>
+          <h1 class="brand-title">מוסך "הכוכב"</h1>
+          <p class="brand-sub">קצרין · מערכת ניהול תפעול ומוסך</p>
+        </div>
+      </div>
+
+      <div class="nav-section-label">מסכי ליבה (SCR-01–SCR-06)</div>
+      <nav aria-label="מסכי המערכת">
+        <ul class="nav-list" id="nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-01" aria-current="page">
+              <span>📅 יומן תורים וקליטה</span>
+              <span class="nav-code">SCR-01</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-02">
+              <span>🔧 כרטיס טיפול ואבחון</span>
+              <span class="nav-code">SCR-02</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-03">
+              <span>📋 הצעות מחיר ואישור</span>
+              <span class="nav-code">SCR-03</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-04">
+              <span>📦 מחסן וניפוק חלפים</span>
+              <span class="nav-code">SCR-04</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-05">
+              <span>🧾 חיוב, גבייה ושחרור</span>
+              <span class="nav-code">SCR-05</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-screen="SCR-06">
+              <span>👥 לקוחות, צוות וניהול</span>
+              <span class="nav-code">SCR-06</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-kpi">
+          <span>עמדות בסיס פעילות</span>
+          <strong id="sb-bays">6 עמדות</strong>
+        </div>
+        <div class="sidebar-kpi">
+          <span>דרישות חלפים פתוחות</span>
+          <strong id="sb-preq">0</strong>
+        </div>
+        <div class="sidebar-kpi">
+          <span>רשומות ביקורת (Audit)</span>
+          <strong id="sb-audit">0</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="page-heading-wrap">
+          <span class="breadcrumb" id="breadcrumb">מוסך "הכוכב" / יומן תורים וקליטת רכבים (SCR-01)</span>
+          <h2 class="page-title" id="page-title">יומן תורים וקליטת רכבים</h2>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="role-box">
+            <label for="role-select">תפקיד פעיל (Authorization):</label>
+            <select id="role-select" class="role-select" aria-label="בחירת תפקיד פעיל לבדיקת הרשאות">
+              <option value="rep">נציג שירות</option>
+              <option value="foreman">מנהל עבודה</option>
+              <option value="mechanic">מכונאי</option>
+              <option value="storekeeper">מחסנאי</option>
+              <option value="wh_mgr">מנהל מחסן</option>
+              <option value="accountant">מנהל חשבונות</option>
+              <option value="manager">מנהל מוסך</option>
+            </select>
+          </div>
+
+          <button type="button" id="toggle-spec-btn" class="btn btn-outline btn-sm" aria-pressed="true">
+            🧭 שכבת אפיון (UC / ERD): פעילה
+          </button>
+        </div>
+      </header>
+
+      <!-- Toggleable Spec Correlation Bar -->
+      <section id="spec-bar" class="spec-bar" aria-label="מיפוי תרחישי שימוש וישויות ERD למסך הנוכחי"></section>
+
+      <!-- Dynamic Screen Content -->
+      <main class="content">
+        <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite">
+          <span id="feedback-text"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="feedback-close" aria-label="סגירת הודעה">✕</button>
+        </div>
+        <div id="screen-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

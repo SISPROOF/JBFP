@@ -1,42 +1,61 @@
-# פרויקט סיום — ניתוח מערכות מידע (ג'ון ברייס)
+# מערכת ניהול מוסך "הכוכב" (קצרין) — פרויקט סיום בניתוח מערכות מידע
 
-> **סטטוס נוכחי:** שלב 0 — הקמת תשתית Docs-as-Code (שלד נקי לפני קליטת חומרי הקורס ותחילת האפיון).
+> **תיק עבודות מלא מקצה לקצה (פרקים 1–5) + תהליך הנדסת `Docs-as-Code` מבוקר עם AI (`Human-in-the-Loop`).**
 
 | פרט | ערך |
 | :--- | :--- |
-| **מסגרת** | קורס ניתוח מערכות מידע — מכללת ג'ון ברייס (John Bryce) |
-| **מרצה** | אייל שניידר |
-| **תצורת ניהול** | Docs-as-Code (Antigravity + Obsidian + Git/GitHub) |
-| **מצב תכולה עסקית** | טרם הוזנה (תיווצר החל משלב 1–2 לאחר קליטת חומרי המקור) |
+| **ארגון היעד** | מוסך "הכוכב" (קצרין) — מוסך שירות מורשה (6 עמדות עבודה, מחסן חלפים צמוד, כ-12 עובדים) |
+| **מסגרת אקדמית** | קורס ניתוח מערכות מידע — מכללת ג'ון ברייס (John Bryce), מרצה: **אייל שניידר** |
+| **היקף האפיון** | 7 פערים (`GAP`) ➔ 11 ערסלים/מארזים ➔ 87 דרישות `FR` ו-`UC` ➔ 35 ישויות `Barker ERD` ➔ 11 דיאגרמות `Draw.io/SVG` ➔ 6 מסכי `UI/UX` באב-טיפוס חי |
+| **תצורת ניהול** | **Docs-as-Code** (`Antigravity` + `Obsidian` + `Git/GitHub`, הפרדת `Writer`/`Auditor`, בדיקות עקיבות אוטומטיות) |
 
 ---
 
-## מטרת הפרויקט הכפולה
+## תצוגת תכלית מיידית — אב-טיפוס פונקציונלי חי וצילומי מסך
 
-1. **תיק עבודות מקצועי בניתוח מערכות מידע:** מערך מסמכי אפיון, דיאגרמות, מודלי נתונים, מטריצת עקיבות ומוקאפים העומדים במתודולוגיה ובסטנדרטים של הקורס.
-2. **הוכחת יכולת הנדסית בעבודה מבוקרת עם AI:** תיעוד מלא של תהליך ייצור חצי-אוטומטי ומודולרי (Human-in-the-Loop), הכולל הפרדת Writer/Auditor, בקרות איכות מול Rubrics, וניהול גרסאות מוקפד.
+* **הרצת האב-טיפוס המתפקד (`Clickable Prototype`):** פתחו ישירות בדפדפן את [`prototypes/index.html`](./prototypes/index.html) *(אפס התקנות, עברית `RTL` מלאה, `WCAG AA`, מתג החלפת תפקידים להמחשת `Authorization`, ושכבת אפיון חיה של `UC`/`ERD`)* — תיעוד מלא ב-[`prototypes/README.md`](./prototypes/README.md) וב-[פרק 5](./docs/05-ui-ux-prototypes.md).
+
+| `SCR-01` — יומן תורים וקליטה (`UC-14` / `AD-01`) | `SCR-02` — כרטיס טיפול, שיבוץ ואבחון (`UC-27`–`33`) |
+| :---: | :---: |
+| ![SCR-01 יומן תורים וקליטה](./prototypes/screenshots/scr-01-appointments-calendar.png) | ![SCR-02 כרטיס טיפול ואבחון](./prototypes/screenshots/scr-02-service-ticket-hub.png) |
+
+| `SCR-04` — מחסן וניפוק חלפים אטומי (`UC-45` / `AD-02`) | `SCR-05` — חשבוניות `◇`, גבייה ושחרור רכב (`UC-78`, `UC-34` / `AD-03`) |
+| :---: | :---: |
+| ![SCR-04 מחסן וניפוק חלפים](./prototypes/screenshots/scr-04-warehouse-parts-issuance.png) | ![SCR-05 חשבוניות ושחרור רכב](./prototypes/screenshots/scr-05-billing-and-release.png) |
+
+*לצפייה בכל 6 המסכים (כולל `SCR-03` הצעות מחיר ו-`SCR-06` לקוחות, צוות, `P&L` ויומן `Audit` חי) ראו [`docs/05-ui-ux-prototypes.md`](./docs/05-ui-ux-prototypes.md).*
 
 ---
 
 ## חלק א׳: תוצרי ניתוח המערכות (Systems Analysis Deliverables)
 
-> פרקי המערכת יתמלאו בהדרגה החל משלב 2, לאחר זיקוק מתודולוגיית הקורס.
+| פרק | כותרת ותוצרי מפתח | מסמך ראשי |
+| :---: | :--- | :--- |
+| **פרק 1** | **ייזום ומצב קיים (`Initiation & As-Is`):** 7 פערים (`GAP-01`–`07`), 3 מטרות ו-9 יעדי SMART, עץ תהליכים (`Process Tree`) ותרשים הקשר (`Context Diagram`) | [`docs/01-initiation-and-as-is.md`](./docs/01-initiation-and-as-is.md) |
+| **פרק 2** | **מסמך חקר דרישות (`SRS`):** 11 ערסלים (`HAM-01`–`11`), 87 דרישות `FR` אטומיות, 3 `NFR-SYS` + 29 `NFR` מקומיות, 20 `BR` ו-5 החרגות `FFU` | [`docs/02-srs-requirements.md`](./docs/02-srs-requirements.md) |
+| **פרק 3** | **אפיון תהליכי והתנהגותי:** 11 מארזים, 87 `Concrete UCs` + 6 `Abstract UCs`, 7 תסריטי עברית מבנית (`Gatekeeper`), 4 `UCD` (`Include+Gen` OCP) ו-3 `Activity` | [`docs/03-behavioral-use-cases.md`](./docs/03-behavioral-use-cases.md) |
+| **פרק 4** | **מודל נתונים מושגי (`Barker ERD`):** 33 ישויות ליבה + 2 תתי-ישויות `Box-in-Box`, 8 חלשות (`\|`), 6 קשרי `◇`, 2 קשתות `XOR`, 11 טבלאות `Lookup`, אפס שדות נדיפים | [`docs/04-data-model-erd.md`](./docs/04-data-model-erd.md) |
+| **פרק 5** | **מוקאפים פונקציונליים וזרימת מסכים (`UI/UX`):** 6 מסכי ליבה (`SCR-01`–`06`), אב-טיפוס אינטראקטיבי מלא ו-6 צילומי מסך `1440×900` | [`docs/05-ui-ux-prototypes.md`](./docs/05-ui-ux-prototypes.md) |
 
-* **פרקי האפיון הרשמיים:** [`docs/README.md`](./docs/README.md)
-* **מאגר הדיאגרמות (Draw.io XML + ייצוא נקי):** [`diagrams/README.md`](./diagrams/README.md)
-* **מטריצת עקיבות ובדיקות שלמות:** [`traceability/README.md`](./traceability/README.md)
-* **מוקאפים אינטראקטיביים וצילומי מסך (בקורלציה ל-Use Cases):** [`prototypes/README.md`](./prototypes/README.md)
+### קישורים ישירים למאגרים המרכזיים
+* **תוכן העניינים וסטטוס הפרקים:** [`docs/README.md`](./docs/README.md)
+* **מטריצת עקיבות דו-כיוונית מלאה (`GAP ➔ FR ➔ UC ➔ ERD ➔ SCR`):** [`traceability/matrix.md`](./traceability/matrix.md)
+* **מאגר 11 דיאגרמות `Draw.io XML` + ייצוא `SVG`:** [`diagrams/README.md`](./diagrams/README.md) (כולל [`ch04-erd-barker.svg`](./diagrams/rendered/ch04-erd-barker.svg))
+* **אב-טיפוס חי וצילומי מסך:** [`prototypes/README.md`](./prototypes/README.md) | [`prototypes/index.html`](./prototypes/index.html)
 
 ---
 
 ## חלק ב׳: מתודולוגיית Docs-as-Code והנדסת AI (Process & Governance)
 
+הפרויקט נבנה בתהליך ייצור הנדסי מבוקר (`Human-in-the-Loop`) שמוכיח עבודה שיטתית ועקיבה עם סוכני AI:
+1. **זיקוק ידע מקדים (`Distillation`):** הקמת שכבת ידע מחייבת ([`_knowledge/`](./_knowledge/README.md)) וצ'ק-ליסטים לבקרה (`Rubrics`) לצד הנחיות טכניות מודולריות ([`_skills/`](./_skills/README.md)).
+2. **הפרדת `Writer Pass` / `Auditor Pass`:** כל פרק הופק בענף Git ייעודי, נבדק ע"י סוכן בקרה עצמאי מול ה-Rubric שלו, תוקן ותועד ביומן בקרה ב-`meta/audit-logs/`.
+3. **אימות אוטומטי ושער אישור אנושי (`Human Gate`):** רינדור דטרמיניסטי של קובצי `.drawio` ל-SVG ([`render-drawio.mjs`](./traceability/render-drawio.mjs)), בדיקת קישורים/XML/מזהים אוטומטית ([`validate-repo.mjs`](./traceability/validate-repo.mjs)), וסקירה ידנית ב-Obsidian לפני כל Merge ל-`main`.
+
 * **חוקת העבודה של הסוכן:** [`AGENTS.md`](./AGENTS.md)
 * **ארכיטקטורת תהליך העבודה ושערי הבקרה:** [`meta/workflow-architecture.md`](./meta/workflow-architecture.md)
-* **שכבת הידע המזוקק ו-Rubrics לבקרה:** [`_knowledge/README.md`](./_knowledge/README.md)
-* **ספריית הנחיות טכניות (`_skills/`):** [`_skills/README.md`](./_skills/README.md)
-* **צ'ק-ליסט קליטת חומרי המקור:** [`_raw/INTAKE.md`](./_raw/INTAKE.md)
-* **יומני בקרה (Auditor Pass):** תיקיית `meta/audit-logs/`
+* **שכבת הידע ו-Rubrics:** [`_knowledge/README.md`](./_knowledge/README.md) | **ספריית Skills:** [`_skills/README.md`](./_skills/README.md)
+* **יומני הבקרה (`meta/audit-logs/`):** [שלב 1](./meta/audit-logs/2026-12-16_phase-1-distillation_audit.md) | [פרק 1](./meta/audit-logs/2026-12-16_ch01-initiation-and-as-is_audit.md) | [פרק 2](./meta/audit-logs/2026-12-16_ch02-srs-requirements_audit.md) | [פרק 3](./meta/audit-logs/2026-12-16_ch03-behavioral-use-cases_audit.md) | [פרק 4](./meta/audit-logs/2026-12-24_ch04-data-model-erd_audit.md) | [פרק 5](./meta/audit-logs/2026-12-24_ch05-ui-ux-prototypes_audit.md)
 
 ---
 
@@ -45,15 +64,12 @@
 ```text
 .
 ├── AGENTS.md                      # חוקת הסוכן וכללי העבודה המחייבים
-├── README.md                      # עמוד השער של המאגר
-├── .gitignore                     # החרגת קובצי מצב מקומיים (Obsidian, OS, כלי פיתוח)
-├── _raw/                          # חומרי מקור מקומיים לקריאה בלבד (מוחרג מ-Git למעט INTAKE.md)
-│   └── INTAKE.md                  # צ'ק-ליסט קליטת חומרים לשלב 1
-├── _knowledge/                    # ידע מזוקק: מילון מונחים, עקרונות ו-rubrics/
+├── README.md                      # עמוד השער הראשי ותצוגת התכלית
+├── _knowledge/                    # שכבת הידע המזוקק, מילון מונחים ו-rubrics/
 ├── _skills/                       # הנחיות טכניות מודולריות לייצור תוצרים
-├── docs/                          # פרקי האפיון הרשמיים
-├── diagrams/                      # דיאגרמות: src/ (Draw.io XML) ו-rendered/ (SVG/PNG)
-├── traceability/                  # מטריצת עקיבות וסקריפטי בדיקת שלמות
-├── prototypes/                    # מוקאפים אינטראקטיביים + screenshots/ לשער הראשי
-└── meta/                          # תיעוד השיטה ודוחות הבקרה (audit-logs/)
+├── docs/                          # 5 פרקי האפיון הרשמיים (01..05)
+├── diagrams/                      # 11 דיאגרמות: src/ (Draw.io XML) ↔ rendered/ (SVG)
+├── traceability/                  # מטריצת עקיבות, render-drawio.mjs ו-validate-repo.mjs
+├── prototypes/                    # אב-טיפוס אינטראקטיבי (index.html/styles.css/app.js) + screenshots/
+└── meta/                          # תיעוד המתודולוגיה ודוחות הבקרה (audit-logs/)
 ```
