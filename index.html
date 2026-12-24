@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מוסך "הכוכב" — תצוגת תכלית ופורטפוליו בניתוח מערכות מידע | אמיר סיסו</title>
+  <link rel="stylesheet" href="./site/portal.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-star" aria-hidden="true">★</span>
+        <span>מוסך "הכוכב" · פרויקט גמר בניתוח מערכות מידע</span>
+      </a>
+      <nav class="nav-links" aria-label="ניווט ראשי בפורטל">
+        <a href="#architecture" class="nav-link">מפת הפרקים</a>
+        <a href="#diagrams" class="nav-link">סטודיו דיאגרמות (11)</a>
+        <a href="#screens" class="nav-link">מסכי המערכת (6)</a>
+        <a href="./submission/garage-hakochav-system-spec.pdf" class="nav-link" target="_blank" rel="noopener">מסמך הגשה (PDF)</a>
+        <a href="./prototypes/index.html" class="nav-link nav-cta">הפעל אב-טיפוס חי ←</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Executive Hero -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">★ פרויקט סיום · קורס ניתוח מערכות מידע ו-AI · מכללת ג'ון ברייס</div>
+      <h1>מערכת ניהול מוסך "הכוכב" (קצרין)</h1>
+      <p class="hero-sub">
+        אפיון מערכת מידע מלא מקצה לקצה — מחקר מצב קיים וניתוח פערים (<span class="ltr">As-Is</span>), דרך דרישות <span class="ltr">SRS</span>, מודל התנהגותי (<span class="ltr">UCD / Activity</span>) ומודל נתונים מושגי (<span class="ltr">Barker ERD</span>), ועד אב-טיפוס פונקציונלי חי.
+      </p>
+      <div class="hero-meta">
+        <span><strong>מגיש:</strong> אמיר סיסו</span>
+        <span><strong>מרצה:</strong> אייל שניידר</span>
+        <span><strong>מועד הגשה:</strong> דצמבר 2026</span>
+        <span><strong>מאגר:</strong> <a href="https://github.com/SISPROOF/JBFP" target="_blank" rel="noopener" style="color:#93c5fd;">github.com/SISPROOF/JBFP</a></span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="./prototypes/index.html" class="btn btn-primary">🚀 הפעלת האב-טיפוס החי (6 מסכים)</a>
+        <a href="#diagrams" class="btn btn-light">🔍 פתיחת סטודיו הדיאגרמות (Zoom &amp; Pan)</a>
+        <a href="./submission/garage-hakochav-system-spec.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 צפייה / הורדת מסמך ההגשה (PDF)</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num">7</div>
+          <div class="metric-lbl">פערי מצב קיים (<span class="ltr">GAP</span>) ו-9 יעדי <span class="ltr">SMART</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">87</div>
+          <div class="metric-lbl">דרישות <span class="ltr">FR</span> ו-<span class="ltr">UC</span> ב-11 ערסלים</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">35</div>
+          <div class="metric-lbl">ישויות <span class="ltr">Barker ERD</span> (+11 <span class="ltr">Lookup</span>)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">11</div>
+          <div class="metric-lbl">דיאגרמות <span class="ltr">Draw.io / SVG</span> וקטוריות</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">6</div>
+          <div class="metric-lbl">מסכי ליבה חיים עם בקרת תפקידים</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 5-Chapter End-to-End Architecture -->
+  <section id="architecture" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">מתודולוגיית ניתוח מערכות מקצה לקצה</div>
+          <h2 class="section-title">שרשרת האפיון — מבעיה עסקית ועד ממשק עובד</h2>
+          <p class="section-desc">כל שלב נגזר דטרמיניסטית מהשלב שקדם לו תחת מטריצת עקיבות דו-כיוונית מלאה <span class="ltr" style="white-space:nowrap;">(GAP → FR/NFR → UC/AD → ERD → SCR)</span>.</p>
+        </div>
+        <a href="https://github.com/SISPROOF/JBFP/blob/main/traceability/matrix.md" target="_blank" rel="noopener" class="btn btn-outline btn-sm">למטריצת העקיבות המלאה ↗</a>
+      </div>
+
+      <div class="chapters-grid">
+        <article class="chapter-card">
+          <span class="ch-num">פרק 01</span>
+          <h3>ייזום ומצב קיים (<span class="ltr">As-Is</span>)</h3>
+          <p>ניתוח סיבות שורש ל-7 פערי ליבה, הגדרת 3 מטרות ו-9 יעדי <span class="ltr">SMART</span>, עץ תהליכים (7 עולמות, 28 עלים) ותרשים הקשר.</p>
+          <div class="ch-links">
+            <a href="#diagram=ch01-process-tree">עץ תהליכים</a>
+            <a href="#diagram=ch01-context-diagram">תרשים הקשר</a>
+            <a href="https://github.com/SISPROOF/JBFP/blob/main/docs/01-initiation-and-as-is.md" target="_blank" rel="noopener">מסמך ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <span class="ch-num">פרק 02</span>
+          <h3>חקר דרישות (<span class="ltr">SRS</span>)</h3>
+          <p>11 ערסלים נקיים, 87 דרישות פונקציונליות אטומיות, 3 <span class="ltr">NFR</span> רוחביות + 29 מקומיות, 20 חוקים עסקיים ו-5 החרגות <span class="ltr">FFU</span>.</p>
+          <div class="ch-links">
+            <a href="https://github.com/SISPROOF/JBFP/blob/main/docs/02-srs-requirements.md" target="_blank" rel="noopener">מסמך SRS המלא ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <span class="ch-num">פרק 03</span>
+          <h3>מודל התנהגותי (<span class="ltr">UC &amp; AD</span>)</h3>
+          <p>11 מארזים, 87 תרחישים ממשיים + 6 אבסטרקטיים, דפוס <span class="ltr">Include+Gen (OCP)</span>, 7 תסריטי עברית מבנית ו-3 תרשימי פעילות.</p>
+          <div class="ch-links">
+            <a href="#diagram=ch03-ucd-01-appointments-intake">תרשימי UCD</a>
+            <a href="#diagram=ch03-activity-01-booking-and-override">תרשימי Activity</a>
+            <a href="https://github.com/SISPROOF/JBFP/blob/main/docs/03-behavioral-use-cases.md" target="_blank" rel="noopener">מסמך ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <span class="ch-num">פרק 04</span>
+          <h3>מודל נתונים (<span class="ltr">Barker ERD</span>)</h3>
+          <p>33 ישויות + 2 תתי-ישויות <span class="ltr">Box-in-Box</span>, 8 ישויות חלשות, 6 קשרי ◇ רגולטוריים, 2 קשתות <span class="ltr">XOR</span> ואפס שדות מחושבים.</p>
+          <div class="ch-links">
+            <a href="#diagram=ch04-erd-barker">פתיחת ה-ERD בהגדלה</a>
+            <a href="https://github.com/SISPROOF/JBFP/blob/main/docs/04-data-model-erd.md" target="_blank" rel="noopener">מסמך ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <span class="ch-num">פרק 05</span>
+          <h3>מוקאפים וזרימת מסכים <span class="ltr">(UI/UX)</span></h3>
+          <p>6 מסכי ליבה באב-טיפוס חי עם מתג הרשאות ל-7 תפקידים, שכבת אפיון חיה (<span class="ltr">UC/FR/ERD</span>) ואכיפת שערי חריגים.</p>
+          <div class="ch-links">
+            <a href="./prototypes/index.html">הפעל אב-טיפוס ←</a>
+            <a href="https://github.com/SISPROOF/JBFP/blob/main/docs/05-ui-ux-prototypes.md" target="_blank" rel="noopener">מסמך ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Vector Diagram Studio (Zoom & Pan) -->
+  <section id="diagrams" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">תצוגה וקטורית חדה ללא אובדן איכות</div>
+          <h2 class="section-title">סטודיו הדיאגרמות האינטראקטיבי (11 תרשימים)</h2>
+          <p class="section-desc">גללו עם גלגלת העכבר להגדלה אינסופית, גררו להזזה (<span class="ltr">Pan</span>), או פתחו במסך מלא לבחינה נוחה של ה-<span class="ltr">Barker ERD</span>, תרשימי ה-<span class="ltr">UCD</span> ותרשימי הפעילות.</p>
+        </div>
+      </div>
+
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="סינון דיאגרמות לפי פרק">
+        <button type="button" class="filter-pill active" data-filter="all">הכול (11)</button>
+        <button type="button" class="filter-pill" data-filter="ch04">פרק 4: Barker ERD (1)</button>
+        <button type="button" class="filter-pill" data-filter="ch01">פרק 1: ייזום ומצב קיים (2)</button>
+        <button type="button" class="filter-pill" data-filter="ch03-ucd">פרק 3: מארזים ו-UCD (5)</button>
+        <button type="button" class="filter-pill" data-filter="ch03-ad">פרק 3: תרשימי Activity (3)</button>
+      </div>
+
+      <div class="studio-layout">
+        <div id="diagram-list" class="diagram-list" aria-label="רשימת דיאגרמות הפרויקט"></div>
+
+        <div class="viewer-card">
+          <div class="viewer-toolbar">
+            <div class="viewer-info">
+              <h3 id="viewer-title">מודל נתונים מושגי — Barker ERD מלא</h3>
+              <p id="viewer-sub"></p>
+            </div>
+            <div class="viewer-controls">
+              <button type="button" id="btn-zoom-in" class="btn btn-outline btn-sm" title="הגדל">+</button>
+              <span id="zoom-readout" class="zoom-readout">100%</span>
+              <button type="button" id="btn-zoom-out" class="btn btn-outline btn-sm" title="הקטן">−</button>
+              <button type="button" id="btn-zoom-fit" class="btn btn-outline btn-sm">התאם למסך</button>
+              <button type="button" id="btn-zoom-100" class="btn btn-outline btn-sm">100%</button>
+              <button type="button" id="btn-fullscreen" class="btn btn-primary btn-sm">⛶ מסך מלא</button>
+              <a id="viewer-open-svg" href="./diagrams/rendered/ch04-erd-barker.svg" target="_blank" rel="noopener" class="btn btn-outline btn-sm">SVG ↗</a>
+              <a id="viewer-open-src" href="https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch04-erd-barker.drawio" target="_blank" rel="noopener" class="btn btn-outline btn-sm">.drawio ↗</a>
+            </div>
+          </div>
+
+          <div id="viewer-stage" class="viewer-stage">
+            <div id="viewer-canvas" class="viewer-canvas">
+              <img id="viewer-img" src="./diagrams/rendered/ch04-erd-barker.svg" alt="דיאגרמת הפרויקט" />
+            </div>
+            <div class="viewer-hint">גלגלת עכבר לזום · גרירה להזזה · לחצו "מסך מלא" לבדיקה מפורטת</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Live 6-Screen Prototype Gallery -->
+  <section id="screens" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">אב-טיפוס פונקציונלי חי (Clickable Prototype)</div>
+          <h2 class="section-title">6 מסכי הליבה — בקורלציה 1:1 ל-<span class="ltr">Use Cases</span> ול-<span class="ltr">ERD</span></h2>
+          <p class="section-desc">לחיצה על כל כרטיס תפתח את המסך המדויק בתוך האב-טיפוס החי עם התפקיד התואם, נתוני דמה משותפים ואכיפה חיה של שערי הבקרה.</p>
+        </div>
+        <a href="./prototypes/index.html" class="btn btn-primary btn-sm">השק אב-טיפוס מלא ←</a>
+      </div>
+
+      <div class="screens-grid">
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-01-appointments-calendar.png" alt="SCR-01 יומן תורים וקליטה" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-01 · PKG-03</div>
+            <h3>יומן תורים וקליטת רכבים</h3>
+            <p>בדיקת קיבולת 6 עמדות בסיס, שער חריגת קיבולת (<span class="ltr">UC-14 / E2–E3</span>) וקליטת רכבים לטיפול.</p>
+            <div class="pill-row"><span class="mini-pill">UC-14..22</span><span class="mini-pill">AD-01</span><span class="mini-pill">תור / עמדת_עבודה</span></div>
+            <a href="./prototypes/index.html?screen=SCR-01&role=rep" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-02-service-ticket-hub.png" alt="SCR-02 כרטיס טיפול ואבחון" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-02 · PKG-04</div>
+            <h3>כרטיס טיפול, שיבוץ ואבחון</h3>
+            <p>שיבוץ עמדה ומכונאי מוסמך (<span class="ltr">UC-27 / E1–E3</span>), אבחון, הזמנת חלפים וסגירה טכנית (<span class="ltr">UC-33 / E1–E3</span>).</p>
+            <div class="pill-row"><span class="mini-pill">UC-23..33</span><span class="mini-pill">כרטיס_טיפול</span><span class="mini-pill">הסמכת_עובד</span></div>
+            <a href="./prototypes/index.html?screen=SCR-02&role=foreman" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-03-quotes-and-approval.png" alt="SCR-03 הצעות מחיר ואישור" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-03 · PKG-05</div>
+            <h3>הצעות מחיר ואישור לקוח</h3>
+            <p>ניהול גרסאות ללא דריסה, שורות <span class="ltr">XOR</span> (עבודה/חלף), אימות מאשר ונעילה לצמיתות (<span class="ltr">UC-39</span>).</p>
+            <div class="pill-row"><span class="mini-pill">UC-35..39</span><span class="mini-pill">הצעת_מחיר</span><span class="mini-pill">Arc XOR</span></div>
+            <a href="./prototypes/index.html?screen=SCR-03&role=rep" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-04-warehouse-parts-issuance.png" alt="SCR-04 מחסן וניפוק חלפים" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-04 · PKG-06..08</div>
+            <h3>מחסן, דרישות חלפים וניפוק</h3>
+            <p>ניפוק אטומי (<span class="ltr">AD-02</span>), חסימת מלאי שלילי (<span class="ltr">UC-45 / E3</span>), יתרה מחושבת דינמית ויומן תנועות נעול ◇.</p>
+            <div class="pill-row"><span class="mini-pill">UC-41..61</span><span class="mini-pill">AD-02</span><span class="mini-pill">תנועת_מלאי ◇</span></div>
+            <a href="./prototypes/index.html?screen=SCR-04&role=storekeeper" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-05-billing-and-release.png" alt="SCR-05 חיוב ושחרור רכב" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-05 · PKG-11</div>
+            <h3>חשבוניות, גבייה ושחרור רכב</h3>
+            <p>חשבונית מס נעולה ◇ ב-<span class="ltr">XOR</span> משלם יחיד, שער כתב התחייבות (<span class="ltr">UC-78 / E3</span>) ושער שחרור כפול (<span class="ltr">UC-34</span>).</p>
+            <div class="pill-row"><span class="mini-pill">UC-78..83 / 34</span><span class="mini-pill">AD-03</span><span class="mini-pill">מסמך_חיוב ◇</span></div>
+            <a href="./prototypes/index.html?screen=SCR-05&role=rep&ticket=TK-2026-1044" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <img class="screen-thumb" src="./prototypes/screenshots/scr-06-customers-fleet-and-bi.png" alt="SCR-06 לקוחות, צוות וניהול" />
+          <div class="screen-body">
+            <div class="screen-code">SCR-06 · CRM / HR / BI</div>
+            <h3>לקוחות, צוות, <span class="ltr">P&amp;L</span> וביקורת</h3>
+            <p>תיקי <span class="ltr">לקוח_פרטי/עסקי</span>, נהגים מורשים, נוכחות (<span class="ltr">NFR-EMP-12.A</span>), דוח <span class="ltr">P&amp;L</span> ויומן <span class="ltr">Audit</span> חי.</p>
+            <div class="pill-row"><span class="mini-pill">UC-01..13 / 85</span><span class="mini-pill">Box-in-Box</span><span class="mini-pill">רשומת_ביקורת</span></div>
+            <a href="./prototypes/index.html?screen=SCR-06&role=manager&tab=bi" class="btn btn-outline btn-sm">פתח מסך חי ←</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Modal for Diagram Inspection -->
+  <div id="diagram-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="viewer-toolbar">
+        <div class="viewer-info">
+          <h3 id="modal-title">תצוגה מוגדלת</h3>
+        </div>
+        <div class="viewer-controls">
+          <button type="button" id="modal-zoom-in" class="btn btn-outline btn-sm">+</button>
+          <span id="modal-zoom-readout" class="zoom-readout">100%</span>
+          <button type="button" id="modal-zoom-out" class="btn btn-outline btn-sm">−</button>
+          <button type="button" id="modal-zoom-fit" class="btn btn-outline btn-sm">התאם למסך</button>
+          <button type="button" id="modal-close" class="btn btn-primary btn-sm">✕ סגור (Esc)</button>
+        </div>
+      </div>
+      <div id="modal-stage" class="modal-stage">
+        <div id="modal-canvas" class="viewer-canvas">
+          <img id="modal-img" src="" alt="דיאגרמה מוגדלת" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>אמיר סיסו</strong> · פרויקט סיום בקורס ניתוח מערכות מידע ו-AI (מכללת ג'ון ברייס, מרצה: אייל שניידר) · דצמבר 2026</span>
+      <span>
+        <a href="./submission/garage-hakochav-system-spec.pdf" target="_blank" rel="noopener">הורדת PDF</a> ·
+        <a href="./prototypes/index.html">אב-טיפוס חי</a> ·
+        <a href="https://github.com/SISPROOF/JBFP" target="_blank" rel="noopener">GitHub Repository</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./site/portal.js"></script>
+</body>
+</html>

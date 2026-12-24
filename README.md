@@ -5,7 +5,9 @@
 | פרט | ערך |
 | :--- | :--- |
 | **ארגון היעד** | מוסך "הכוכב" (קצרין) — מוסך שירות מורשה (6 עמדות עבודה, מחסן חלפים צמוד, כ-12 עובדים) |
-| **מסגרת אקדמית** | קורס ניתוח מערכות מידע — מכללת ג'ון ברייס (John Bryce), מרצה: **אייל שניידר** |
+| **מסגרת אקדמית** | קורס ניתוח מערכות מידע ו-AI — מכללת ג'ון ברייס (John Bryce), מרצה: **אייל שניידר**, מגיש: **אמיר סיסו** (דצמבר 2026) |
+| **פורטל הדגמה חי (Web)** | **[למעבר לסביבת הדגמת הפרויקט (GitHub Pages) ↗](https://sisproof.github.io/JBFP/)** · [אב-טיפוס חי (6 מסכים) ↗](https://sisproof.github.io/JBFP/prototypes/index.html) |
+| **מסמך הגשה רשמי (PDF)** | **[`submission/garage-hakochav-system-spec.pdf`](./submission/garage-hakochav-system-spec.pdf)** *(מופק אוטומטית ממסמכי המקור ע"י [`build-pdf.mjs`](./traceability/build-pdf.mjs))* |
 | **היקף האפיון** | 7 פערים (`GAP`) ➔ 11 ערסלים/מארזים ➔ 87 דרישות `FR` ו-`UC` ➔ 35 ישויות `Barker ERD` ➔ 11 דיאגרמות `Draw.io/SVG` ➔ 6 מסכי `UI/UX` באב-טיפוס חי |
 | **תצורת ניהול** | **Docs-as-Code** (`Antigravity` + `Obsidian` + `Git/GitHub`, הפרדת `Writer`/`Auditor`, בדיקות עקיבות אוטומטיות) |
 
@@ -13,7 +15,8 @@
 
 ## תצוגת תכלית מיידית — אב-טיפוס פונקציונלי חי וצילומי מסך
 
-* **הרצת האב-טיפוס המתפקד (`Clickable Prototype`):** פתחו ישירות בדפדפן את [`prototypes/index.html`](./prototypes/index.html) *(אפס התקנות, עברית `RTL` מלאה, `WCAG AA`, מתג החלפת תפקידים להמחשת `Authorization`, ושכבת אפיון חיה של `UC`/`ERD`)* — תיעוד מלא ב-[`prototypes/README.md`](./prototypes/README.md) וב-[פרק 5](./docs/05-ui-ux-prototypes.md).
+* **פורטל הדגמה אינטראקטיבי מלא (`GitHub Pages`):** [https://sisproof.github.io/JBFP/](https://sisproof.github.io/JBFP/) *(סטודיו דיאגרמות עם `Zoom & Pan` לכל 11 התרשימים + גלריית מסכים + תיעוד Docs-as-Code)* — קוד המקור ב-[`index.html`](./index.html) ו-`site/`.
+* **הרצת האב-טיפוס המתפקד (`Clickable Prototype`):** [הפעלה מקוונת ↗](https://sisproof.github.io/JBFP/prototypes/index.html) או מקומית ב-[`prototypes/index.html`](./prototypes/index.html) *(אפס התקנות, עברית `RTL` מלאה, `WCAG AA`, מתג החלפת תפקידים להמחשת `Authorization`, ושכבת אפיון חיה של `UC`/`ERD`)* — תיעוד מלא ב-[`prototypes/README.md`](./prototypes/README.md) וב-[פרק 5](./docs/05-ui-ux-prototypes.md).
 
 | `SCR-01` — יומן תורים וקליטה (`UC-14` / `AD-01`) | `SCR-02` — כרטיס טיפול, שיבוץ ואבחון (`UC-27`–`33`) |
 | :---: | :---: |
@@ -65,11 +68,14 @@
 .
 ├── AGENTS.md                      # חוקת הסוכן וכללי העבודה המחייבים
 ├── README.md                      # עמוד השער הראשי ותצוגת התכלית
+├── index.html                     # פורטל הדגמה אינטראקטיבי ל-GitHub Pages
+├── site/                          # עיצוב ולוגיקת Zoom & Pan של פורטל הפרויקט
+├── submission/                    # מסמך ההגשה הנקי ב-PDF (מופק אוטומטית)
 ├── _knowledge/                    # שכבת הידע המזוקק, מילון מונחים ו-rubrics/
 ├── _skills/                       # הנחיות טכניות מודולריות לייצור תוצרים
-├── docs/                          # 5 פרקי האפיון הרשמיים (01..05)
+├── docs/                          # 5 פרקי האפיון הרשמיים (01..05) — ללא שינוי
 ├── diagrams/                      # 11 דיאגרמות: src/ (Draw.io XML) ↔ rendered/ (SVG)
-├── traceability/                  # מטריצת עקיבות, render-drawio.mjs ו-validate-repo.mjs
+├── traceability/                  # מטריצת עקיבות, render-drawio.mjs, build-pdf.mjs ו-validate-repo.mjs
 ├── prototypes/                    # אב-טיפוס אינטראקטיבי (index.html/styles.css/app.js) + screenshots/
 └── meta/                          # תיעוד המתודולוגיה ודוחות הבקרה (audit-logs/)
 ```
