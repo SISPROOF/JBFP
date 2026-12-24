@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch03-ad-02" name="AD-02: ניפוק חלף אטומי מהמחסן (UC-45)">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Swimlanes (RTL: Right = Warehouse Clerk, Left = System) -->
+        <mxCell id="lane-sys" value="&lt;b&gt;מערכת&lt;/b&gt;" style="swimlane;startSize=36;horizontal=1;html=1;whiteSpace=wrap;fontStyle=1;fontSize=13;fillColor=#e0e7ff;swimlaneFillColor=#f8fafc;strokeColor=#4f46e5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="580" height="840" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-wh" value="&lt;b&gt;מחסנאי&lt;/b&gt;" style="swimlane;startSize=36;horizontal=1;html=1;whiteSpace=wrap;fontStyle=1;fontSize=13;fillColor=#dcfce7;swimlaneFillColor=#f0fdf4;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="620" y="30" width="340" height="840" as="geometry" />
+        </mxCell>
+
+        <!-- Warehouse Clerk Lane (x=620..960) -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="lane-wh">
+          <mxGeometry x="160" y="55" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wh-1" value="בחירת דרישה ומסירת כמות" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="lane-wh">
+          <mxGeometry x="75" y="105" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wh-e1" value="קבלת חסימת כרטיס סגור" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-wh">
+          <mxGeometry x="75" y="210" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wh-e3" value="קבלת התראת כמות שגויה" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-wh">
+          <mxGeometry x="75" y="315" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wh-e2" value="קבלת חסימת חוסר מלאי" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="lane-wh">
+          <mxGeometry x="75" y="425" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a-wh-ok" value="קבלת אישור ויתרה מעודכנת" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="lane-wh">
+          <mxGeometry x="75" y="690" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="end-wh" value="" style="ellipse;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="lane-wh">
+          <mxGeometry x="158" y="775" width="24" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- System Lane (x=40..620) -->
+        <mxCell id="a-sys-1" value="בדיקת סטטוס כרטיס טיפול" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="195" y="105" width="190" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-open" value="כרטיס הטיפול פתוח?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="268" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-qty" value="כמות ניפוק תקינה?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="268" y="315" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dec-stock" value="מק&quot;ט פעיל ויתרה מספקת?" style="rhombus;whiteSpace=wrap;html=1;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="268" y="425" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Fork & Join for Atomic Operation -->
+        <mxCell id="fork" value="" style="rounded=0;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="515" width="420" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="a-par-1" value="גריעת יתרה ותנועה&lt;br&gt;&amp;lt;&amp;lt;UC-ABS-06&amp;gt;&amp;gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="30" y="555" width="160" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a-par-2" value="עדכון או סגירת דרישת חלפים" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="210" y="555" width="160" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a-par-3" value="שיוך חלף וקיבוע מחיר" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="lane-sys">
+          <mxGeometry x="390" y="555" width="160" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="join" value="" style="rounded=0;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="640" width="420" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="a-sys-done" value="הפקת אישור ניפוק" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f46e5;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="195" y="690" width="190" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Control Flow Edges -->
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="start" target="a-wh-1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-wh-1" target="a-sys-1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-sys-1" target="dec-open"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e4-no" value="[לא — E1]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-open" target="a-wh-e1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4-end" style="endArrow=classic;html=1;strokeColor=#dc2626;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-wh-e1" target="end-wh">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="935" y="263" /><mxPoint x="935" y="817" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e5-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-open" target="dec-qty"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6-no" value="[לא — E2]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-qty" target="a-wh-e3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6-back" style="endArrow=classic;html=1;strokeColor=#dc2626;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-wh-e3" target="a-wh-1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="910" y="368" /><mxPoint x="910" y="158" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e7-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-qty" target="dec-stock"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8-no" value="[לא — E3]" style="endArrow=classic;html=1;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dec-stock" target="a-wh-e2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8-end" style="endArrow=classic;html=1;strokeColor=#dc2626;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-wh-e2" target="end-wh">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="922" y="478" /><mxPoint x="922" y="817" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e9-yes" value="[כן]" style="endArrow=classic;html=1;strokeColor=#16a34a;fontColor=#16a34a;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dec-stock" target="fork"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef-1" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.07;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fork" target="a-par-1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef-2" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fork" target="a-par-2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef-3" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.93;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fork" target="a-par-3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej-1" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.5;exitY=1;entryX=0.07;entryY=0;" edge="1" parent="1" source="a-par-1" target="join"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej-2" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="a-par-2" target="join"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej-3" style="endArrow=classic;html=1;strokeColor=#4f46e5;exitX=0.5;exitY=1;entryX=0.93;entryY=0;" edge="1" parent="1" source="a-par-3" target="join"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e10" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="join" target="a-sys-done"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="endArrow=classic;html=1;strokeColor=#16a34a;" edge="1" parent="1" source="a-sys-done" target="a-wh-ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="endArrow=classic;html=1;strokeColor=#334155;" edge="1" parent="1" source="a-wh-ok" target="end-wh"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

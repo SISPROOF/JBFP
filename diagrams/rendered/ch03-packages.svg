@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1196" height="606" viewBox="2 -8 1196 606" style="background:#ffffff;font-family:Arial,'Segoe UI',Tahoma,sans-serif;">
+<defs>
+    <marker id="arrow-classic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke" />
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+    <marker id="arrow-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+  </defs>
+<rect x="2" y="-8" width="1196" height="606" fill="#ffffff" />
+<rect x="30.0" y="20.0" width="1140.0" height="550.0" rx="0" fill="none" stroke="#1e3a8a" stroke-width="2" />
+<text x="600.0" y="45.0" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="15" font-weight="bold" font-style="normal" fill="#111827">מארזי המערכת (Packages) — מערכת ניהול מוסך &quot;הכוכב&quot;</text>
+<path d="M 890 117 L 890 95 L 985 95 L 993 117 L 1120 117 L 1120 199 L 890 199 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="890" y1="117" x2="1120" y2="117" stroke="#b45309" stroke-width="1.6" />
+<text x="1005.0" y="152.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-01: ניהול לקוחות</text>
+<text x="1005.0" y="168.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-01..UC-06 (HAM-01)</text>
+<path d="M 620 117 L 620 95 L 715 95 L 723 117 L 850 117 L 850 199 L 620 199 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="620" y1="117" x2="850" y2="117" stroke="#b45309" stroke-width="1.6" />
+<text x="735.0" y="152.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-02: ניהול רכבים</text>
+<text x="735.0" y="168.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-07..UC-13 (HAM-02)</text>
+<path d="M 350 117 L 350 95 L 445 95 L 453 117 L 580 117 L 580 199 L 350 199 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="350" y1="117" x2="580" y2="117" stroke="#b45309" stroke-width="1.6" />
+<text x="465.0" y="152.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-03: ניהול תורים</text>
+<text x="465.0" y="168.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-14..UC-22 (HAM-03)</text>
+<path d="M 80 117 L 80 95 L 175 95 L 183 117 L 310 117 L 310 199 L 80 199 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="80" y1="117" x2="310" y2="117" stroke="#b45309" stroke-width="1.6" />
+<text x="195.0" y="152.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-04: ניהול כרטיסי טיפול</text>
+<text x="195.0" y="168.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-23..UC-34 (HAM-04)</text>
+<path d="M 890 277 L 890 255 L 985 255 L 993 277 L 1120 277 L 1120 359 L 890 359 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="890" y1="277" x2="1120" y2="277" stroke="#b45309" stroke-width="1.6" />
+<text x="1005.0" y="312.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-05: ניהול הצעות מחיר</text>
+<text x="1005.0" y="328.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-35..UC-39 (HAM-05)</text>
+<path d="M 620 277 L 620 255 L 715 255 L 723 277 L 850 277 L 850 359 L 620 359 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="620" y1="277" x2="850" y2="277" stroke="#b45309" stroke-width="1.6" />
+<text x="735.0" y="312.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-06: ניהול מלאי</text>
+<text x="735.0" y="328.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-40..UC-49 (HAM-06)</text>
+<path d="M 350 277 L 350 255 L 445 255 L 453 277 L 580 277 L 580 359 L 350 359 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="350" y1="277" x2="580" y2="277" stroke="#b45309" stroke-width="1.6" />
+<text x="465.0" y="312.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-07: ניהול ספקים</text>
+<text x="465.0" y="328.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-50..UC-53 (HAM-07)</text>
+<path d="M 80 277 L 80 255 L 175 255 L 183 277 L 310 277 L 310 359 L 80 359 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="80" y1="277" x2="310" y2="277" stroke="#b45309" stroke-width="1.6" />
+<text x="195.0" y="312.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-08: ניהול רכש</text>
+<text x="195.0" y="328.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-54..UC-61 (HAM-08)</text>
+<path d="M 755 437 L 755 415 L 850 415 L 858 437 L 985 437 L 985 519 L 755 519 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="755" y1="437" x2="985" y2="437" stroke="#b45309" stroke-width="1.6" />
+<text x="870.0" y="472.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-09: מחירון</text>
+<text x="870.0" y="488.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-62..UC-65 (HAM-09)</text>
+<path d="M 485 437 L 485 415 L 580 415 L 588 437 L 715 437 L 715 519 L 485 519 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="485" y1="437" x2="715" y2="437" stroke="#b45309" stroke-width="1.6" />
+<text x="600.0" y="472.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-10: ניהול עובדים</text>
+<text x="600.0" y="488.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-66..UC-77 (HAM-10)</text>
+<path d="M 215 437 L 215 415 L 310 415 L 318 437 L 445 437 L 445 519 L 215 519 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+<line x1="215" y1="437" x2="445" y2="437" stroke="#b45309" stroke-width="1.6" />
+<text x="330.0" y="472.4" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="normal" fill="#111827">PKG-11: ניהול כספים</text>
+<text x="330.0" y="488.6" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="12" font-weight="bold" font-style="italic" fill="#111827">UC-78..UC-87 (HAM-11)</text>
+</svg>

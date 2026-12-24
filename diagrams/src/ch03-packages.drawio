@@ -1,0 +1,54 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch03-packages" name="דיאגרמת מארזים — מוסך הכוכב">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System Boundary Frame -->
+        <mxCell id="sys-frame" value="&lt;b&gt;מארזי המערכת (Packages) — מערכת ניהול מוסך &quot;הכוכב&quot;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=15;fillColor=none;strokeColor=#1e3a8a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1140" height="550" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1 (RTL Right to Left): PKG-01..PKG-04 -->
+        <mxCell id="pkg-01" value="&lt;b&gt;PKG-01: ניהול לקוחות&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-01..UC-06 (HAM-01)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="890" y="95" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-02" value="&lt;b&gt;PKG-02: ניהול רכבים&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-07..UC-13 (HAM-02)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-03" value="&lt;b&gt;PKG-03: ניהול תורים&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-14..UC-22 (HAM-03)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="95" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-04" value="&lt;b&gt;PKG-04: ניהול כרטיסי טיפול&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-23..UC-34 (HAM-04)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="95" width="230" height="104" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2 (RTL Right to Left): PKG-05..PKG-08 -->
+        <mxCell id="pkg-05" value="&lt;b&gt;PKG-05: ניהול הצעות מחיר&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-35..UC-39 (HAM-05)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="890" y="255" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-06" value="&lt;b&gt;PKG-06: ניהול מלאי&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-40..UC-49 (HAM-06)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="255" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-07" value="&lt;b&gt;PKG-07: ניהול ספקים&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-50..UC-53 (HAM-07)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="255" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-08" value="&lt;b&gt;PKG-08: ניהול רכש&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-54..UC-61 (HAM-08)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="255" width="230" height="104" as="geometry" />
+        </mxCell>
+
+        <!-- Row 3 (Centered, RTL Right to Left): PKG-09..PKG-11 -->
+        <mxCell id="pkg-09" value="&lt;b&gt;PKG-09: מחירון&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-62..UC-65 (HAM-09)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="755" y="415" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-10" value="&lt;b&gt;PKG-10: ניהול עובדים&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-66..UC-77 (HAM-10)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="415" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-11" value="&lt;b&gt;PKG-11: ניהול כספים&lt;/b&gt;&lt;br&gt;&lt;i&gt;UC-78..UC-87 (HAM-11)&lt;/i&gt;" style="shape=folder;fontStyle=0;tabWidth=95;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="215" y="415" width="230" height="104" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

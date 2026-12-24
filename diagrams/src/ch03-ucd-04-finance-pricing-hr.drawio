@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net" agent="Docs-as-Code" version="24.7.0">
+  <diagram id="ch03-ucd-04" name="UCD-04: מחירון, עובדים וכספים">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System Boundary -->
+        <mxCell id="sys" value="&lt;b&gt;מערכת מוסך &quot;הכוכב&quot; — מארזים PKG-09..11: מחירון, עובדים וכספים&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=none;strokeColor=#1e3a8a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="20" width="980" height="790" as="geometry" />
+        </mxCell>
+
+        <!-- Right Actors -->
+        <mxCell id="act-acc" value="&lt;b&gt;מנהל חשבונות&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="130" width="44" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="act-rep" value="&lt;b&gt;נציג שירות&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="340" width="44" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="act-mgr" value="&lt;b&gt;מנהל מוסך&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="560" width="44" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Left Actors -->
+        <mxCell id="act-wm" value="&lt;b&gt;מנהל עבודה&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="44" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="act-emp" value="&lt;b&gt;עובד המוסך&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Super-Actor)&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="480" width="44" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Right Concrete UCs (Finance & Pricing) -->
+        <mxCell id="uc-78" value="UC-78: הפקת חשבונית מס&lt;br&gt;לכרטיס טיפול" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="75" width="230" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-80" value="UC-80: יצירת רשומת תשלום" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="165" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-81" value="UC-81: הפקת קבלה ממוספרת" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="250" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-82" value="UC-82: הפקת חשבונית זיכוי" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="340" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-83" value="UC-83: רישום היפוך תשלום" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="425" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-85" value="UC-85: הפקת דוח רווח והפסד (P&amp;amp;L)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="510" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-64" value="UC-64: עדכון סעיף עבודה במחירון" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="600" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-66" value="UC-66: הקמת פרופיל עובד חדש" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="690" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- Left Concrete UCs (Shifts & Attendance) -->
+        <mxCell id="uc-70" value="UC-70: הגדרת סידור משמרות חדש" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="130" width="225" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-74" value="UC-74: רישום היעדרות עובד" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="225" width="225" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-75" value="UC-75: דיווח כניסה למשמרת" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="420" width="225" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-76" value="UC-76: דיווח יציאה ממשמרת" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="515" width="225" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-77" value="UC-77: הצגת ריכוז שעות נוכחות" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="615" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- Center Abstract UCs -->
+        <mxCell id="abs-05" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;UC-ABS-05: חישוב סכום כרטיס טיפול" style="ellipse;whiteSpace=wrap;html=1;fontStyle=2;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="73" width="245" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-03" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;UC-ABS-03: רישום אמצעי תשלום" style="ellipse;whiteSpace=wrap;html=1;fontStyle=2;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="163" width="245" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-01" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;UC-ABS-01: תיעוד פעולה ביומן ביקורת" style="ellipse;whiteSpace=wrap;html=1;fontStyle=2;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="423" width="245" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- Polymorphic Gen Implementations of UC-ABS-03 (OCP, NOT connected to Actors!) -->
+        <mxCell id="gen-cash" value="תשלום במזומן" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="505" y="285" width="125" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-card" value="תשלום באשראי" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="645" y="285" width="125" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-bank" value="העברה בנקאית" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="505" y="345" width="125" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-check" value="תשלום בהמחאה" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="645" y="345" width="125" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Associations (solid, NO arrowheads, ZERO actor-to-actor lines) -->
+        <mxCell id="a-acc-78" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-78"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-acc-80" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-80"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-acc-81" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-81"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-acc-82" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-82">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1230" y="210" /><mxPoint x="1230" y="367" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a-acc-83" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-83">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1215" y="215" /><mxPoint x="1215" y="452" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a-acc-85" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-85">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1200" y="220" /><mxPoint x="1200" y="537" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a-acc-77" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-acc" target="uc-77">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1248" y="160" /><mxPoint x="1248" y="785" /><mxPoint x="362" y="785" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-rep-78" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-rep" target="uc-78">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1245" y="350" /><mxPoint x="1245" y="104" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a-rep-80" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-rep" target="uc-80"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-rep-81" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-rep" target="uc-81"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a-mgr-82" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-82">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1230" y="575" /><mxPoint x="1230" y="375" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a-mgr-83" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-83"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-mgr-85" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-85"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-mgr-64" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-64"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-mgr-66" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-66"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-mgr-77" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-mgr" target="uc-77">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1225" y="625" /><mxPoint x="1225" y="768" /><mxPoint x="395" y="768" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-wm-70" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-wm" target="uc-70"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-wm-74" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-wm" target="uc-74"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-wm-77" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-wm" target="uc-77">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="175" y="240" /><mxPoint x="175" y="642" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-emp-75" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-emp" target="uc-75"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-emp-76" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-emp" target="uc-76"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a-emp-77" style="endArrow=none;startArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="act-emp" target="uc-77"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- <<include>> -->
+        <mxCell id="inc-78-05" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#0369a1;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="uc-78" target="abs-05"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="inc-80-03" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#0369a1;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="uc-80" target="abs-03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="inc-82-01" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#0369a1;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="uc-82" target="abs-01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="inc-83-01" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#0369a1;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="uc-83" target="abs-01"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Generalization (Gen): Specific Payment Methods -> UC-ABS-03 (OCP) -->
+        <mxCell id="gen-cash-03" value="Gen" style="endArrow=block;endFill=0;html=1;strokeColor=#7c3aed;fontColor=#7c3aed;fontSize=10;fontStyle=1;strokeWidth=1.5;" edge="1" parent="1" source="gen-cash" target="abs-03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="gen-card-03" value="Gen" style="endArrow=block;endFill=0;html=1;strokeColor=#7c3aed;fontColor=#7c3aed;fontSize=10;fontStyle=1;strokeWidth=1.5;" edge="1" parent="1" source="gen-card" target="abs-03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="gen-bank-03" value="Gen" style="endArrow=block;endFill=0;html=1;strokeColor=#7c3aed;fontColor=#7c3aed;fontSize=10;fontStyle=1;strokeWidth=1.5;" edge="1" parent="1" source="gen-bank" target="abs-03">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="485" y="367" /><mxPoint x="485" y="210" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="gen-check-03" value="Gen" style="endArrow=block;endFill=0;html=1;strokeColor=#7c3aed;fontColor=#7c3aed;fontSize=10;fontStyle=1;strokeWidth=1.5;" edge="1" parent="1" source="gen-check" target="abs-03">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="805" y="367" /><mxPoint x="805" y="215" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
