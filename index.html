@@ -12,14 +12,14 @@
     <div class="container nav-inner">
       <a href="#top" class="nav-brand">
         <span class="nav-star" aria-hidden="true">★</span>
-        <span>מוסך "הכוכב" · פרויקט גמר בניתוח מערכות מידע</span>
+        <span class="nav-brand-text">מוסך "הכוכב" <span class="nav-brand-sub">· פרויקט גמר בניתוח מערכות מידע</span></span>
       </a>
       <nav class="nav-links" aria-label="ניווט ראשי בפורטל">
-        <a href="#architecture" class="nav-link">מפת הפרקים</a>
-        <a href="#diagrams" class="nav-link">סטודיו דיאגרמות (11)</a>
-        <a href="#screens" class="nav-link">מסכי המערכת (6)</a>
-        <a href="./submission/garage-hakochav-system-spec.pdf" class="nav-link" target="_blank" rel="noopener">מסמך הגשה (PDF)</a>
-        <a href="./prototypes/index.html" class="nav-link nav-cta">הפעל אב-טיפוס חי ←</a>
+        <a href="#architecture" class="nav-link nav-hide-mob">מפת הפרקים</a>
+        <a href="#diagrams" class="nav-link nav-hide-mob">סטודיו דיאגרמות (11)</a>
+        <a href="#screens" class="nav-link nav-hide-mob">מסכי המערכת (6)</a>
+        <a href="./submission/garage-hakochav-system-spec.pdf" download="garage-hakochav-system-spec.pdf" class="nav-link nav-pdf">📄 <span class="nav-hide-mob">הורדת </span>PDF</a>
+        <a href="./prototypes/index.html" class="nav-link nav-cta">אב-טיפוס חי ←</a>
       </nav>
     </div>
   </header>
@@ -41,8 +41,8 @@
 
       <div class="hero-actions">
         <a href="./prototypes/index.html" class="btn btn-primary">🚀 הפעלת האב-טיפוס החי (6 מסכים)</a>
-        <a href="#diagrams" class="btn btn-light">🔍 פתיחת סטודיו הדיאגרמות (Zoom &amp; Pan)</a>
-        <a href="./submission/garage-hakochav-system-spec.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 צפייה / הורדת מסמך ההגשה (PDF)</a>
+        <a href="./submission/garage-hakochav-system-spec.pdf" download="garage-hakochav-system-spec.pdf" class="btn btn-light">📄 הורדת מסמך ההגשה המלא (PDF)</a>
+        <a href="#diagrams" class="btn btn-ghost">🔍 סטודיו הדיאגרמות (11 תרשימים)</a>
       </div>
 
       <div class="metrics-grid">
@@ -77,7 +77,7 @@
         <div>
           <div class="section-tag">מתודולוגיית ניתוח מערכות מקצה לקצה</div>
           <h2 class="section-title">שרשרת האפיון — מבעיה עסקית ועד ממשק עובד</h2>
-          <p class="section-desc">כל שלב נגזר דטרמיניסטית מהשלב שקדם לו תחת מטריצת עקיבות דו-כיוונית מלאה <span class="ltr" style="white-space:nowrap;">(GAP → FR/NFR → UC/AD → ERD → SCR)</span>.</p>
+          <p class="section-desc">כל שלב נגזר דטרמיניסטית מהשלב שקדם לו תחת מטריצת עקיבות דו-כיוונית מלאה <span class="ltr chain-pill">(GAP → FR/NFR → UC/AD → ERD → SCR)</span>.</p>
         </div>
         <a href="https://github.com/SISPROOF/JBFP/blob/main/traceability/matrix.md" target="_blank" rel="noopener" class="btn btn-outline btn-sm">למטריצת העקיבות המלאה ↗</a>
       </div>
@@ -181,7 +181,7 @@
             <div id="viewer-canvas" class="viewer-canvas">
               <img id="viewer-img" src="./diagrams/rendered/ch04-erd-barker.svg" alt="דיאגרמת הפרויקט" />
             </div>
-            <div class="viewer-hint">גלגלת עכבר לזום · גרירה להזזה · לחצו "מסך מלא" לבדיקה מפורטת</div>
+            <div class="viewer-hint">זום בגלגלת או צביטה · גרירה להזזה · לחצו "מסך מלא" לבחינה חדה</div>
           </div>
         </div>
       </div>
@@ -297,9 +297,10 @@
     <div class="container footer-inner">
       <span><strong>אמיר סיסו</strong> · פרויקט סיום בקורס ניתוח מערכות מידע ו-AI (מכללת ג'ון ברייס, מרצה: אייל שניידר) · דצמבר 2026</span>
       <span>
-        <a href="./submission/garage-hakochav-system-spec.pdf" target="_blank" rel="noopener">הורדת PDF</a> ·
+        <a href="./submission/garage-hakochav-system-spec.pdf" download="garage-hakochav-system-spec.pdf">הורדת PDF</a> ·
+        <a href="./submission/garage-hakochav-system-spec.pdf" target="_blank" rel="noopener">צפייה ב-PDF ↗</a> ·
         <a href="./prototypes/index.html">אב-טיפוס חי</a> ·
-        <a href="https://github.com/SISPROOF/JBFP" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/SISPROOF/JBFP" target="_blank" rel="noopener">GitHub</a>
       </span>
     </div>
   </footer>

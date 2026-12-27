@@ -532,7 +532,7 @@ function renderScr01() {
           </button>
         </div>
         <div class="card-body">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
+          <div class="slot-grid">
             ${slots.map(sl => {
               const cnt = slotCounts[sl];
               const pct = Math.min(100, Math.round((cnt / state.params.baseBays) * 100));
@@ -2075,6 +2075,7 @@ document.getElementById('feedback-close').addEventListener('click', clearFeedbac
   if (p.get('screen') && SCREEN_META[p.get('screen')]) state.screen = p.get('screen');
   if (p.get('role') && ROLES[p.get('role')]) state.role = p.get('role');
   if (p.get('spec') === '0') state.specVisible = false;
+  else if (p.get('spec') !== '1' && window.innerWidth <= 768) state.specVisible = false;
   if (p.get('ticket') && state.tickets.some(t => t.id === p.get('ticket'))) {
     state.selectedTicketId = p.get('ticket');
     state.selectedBillingTicketId = p.get('ticket');

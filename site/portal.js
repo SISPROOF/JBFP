@@ -178,6 +178,49 @@ function createPanZoom(stageEl, canvasEl, imgEl, readoutEl) {
     zoomBy(factor, e.clientX, e.clientY);
   }, { passive: false });
 
+  // Touch support: single-finger pan + two-finger pinch-to-zoom for mobile devices
+  let pinchDist = 0;
+  let touchDragging = false;
+  let tStartX = 0;
+  let tStartY = 0;
+
+  stageEl.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      touchDragging = true;
+      pinchDist = 0;
+      tStartX = e.touches[0].clientX - tx;
+      tStartY = e.touches[0].clientY - ty;
+    } else if (e.touches.length === 2) {
+      touchDragging = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchDist = Math.hypot(dx, dy);
+    }
+  }, { passive: true });
+
+  stageEl.addEventListener('touchmove', e => {
+    if (e.touches.length === 1 && touchDragging) {
+      e.preventDefault();
+      tx = e.touches[0].clientX - tStartX;
+      ty = e.touches[0].clientY - tStartY;
+      apply();
+    } else if (e.touches.length === 2 && pinchDist > 0) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const nextDist = Math.hypot(dx, dy);
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      zoomBy(nextDist / pinchDist, midX, midY);
+      pinchDist = nextDist;
+    }
+  }, { passive: false });
+
+  stageEl.addEventListener('touchend', e => {
+    if (e.touches.length < 2) pinchDist = 0;
+    if (e.touches.length === 0) touchDragging = false;
+  });
+
   imgEl.addEventListener('load', fit);
   window.addEventListener('resize', fit);
   if (imgEl.complete && (imgEl.naturalWidth || imgEl.clientWidth)) {

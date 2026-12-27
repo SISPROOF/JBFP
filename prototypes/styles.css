@@ -55,6 +55,8 @@ html, body {
   font-size: 14px;
   line-height: 1.5;
   direction: rtl;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Focus Accessibility (WCAG AA) */
@@ -124,6 +126,37 @@ html, body {
   font-size: 11.5px;
   color: #cbd5e1;
   margin: 2px 0 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.mobile-brand-actions {
+  display: none;
+  margin-right: auto;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mob-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mob-pill-primary {
+  background: rgba(37, 99, 235, 0.45);
+  border-color: rgba(147, 197, 253, 0.45);
 }
 
 .nav-section-label {
@@ -450,6 +483,15 @@ html, body {
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   margin-bottom: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .card-header {
@@ -482,7 +524,9 @@ html, body {
 /* Tables */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -701,6 +745,8 @@ tbody tr.selected-row {
   gap: 6px;
   border-bottom: 2px solid var(--border-light);
   margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tab-btn {
@@ -714,6 +760,8 @@ tbody tr.selected-row {
   cursor: pointer;
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tab-btn.active {
@@ -810,8 +858,72 @@ tbody tr.selected-row {
 }
 
 @media (max-width: 1080px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { border-left: none; border-bottom: 1px solid #1e293b; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; }
+  .sidebar { border-left: none; border-bottom: 1px solid #1e293b; height: auto; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+  .grid-2, .grid-2-eq { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    padding: 10px 12px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand {
+    padding: 0 0 8px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .brand-icon { width: 32px; height: 32px; font-size: 15px; border-radius: 8px; }
+  .brand-title { font-size: 14.5px; }
+  .brand-sub { display: none; }
+  .mobile-brand-actions { display: flex; }
+  .nav-section-label, .sidebar-footer { display: none; }
+
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-list::-webkit-scrollbar { display: none; }
+  .nav-list li { flex-shrink: 0; }
+  .nav-btn {
+    width: auto;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    gap: 6px;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .nav-code { display: none; }
+
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .breadcrumb { font-size: 11px; }
+  .page-title { font-size: 17px; }
+  .topbar-controls { width: 100%; gap: 8px; }
+  .role-box { flex: 1; min-width: 0; justify-content: space-between; padding: 5px 8px; }
+  .role-box label { font-size: 11.5px; white-space: nowrap; }
+  .role-select { font-size: 12.5px; max-width: 145px; }
+  #toggle-spec-btn { width: 100%; font-size: 12px; }
+
+  .spec-bar { padding: 8px 12px; gap: 6px 10px; font-size: 11.5px; }
+  .content { padding: 10px 12px 18px; }
+
+  .kpi-grid { gap: 8px; margin-bottom: 12px; }
+  .kpi-card { padding: 10px 11px; }
+  .kpi-value { font-size: 18px; }
+  .kpi-label, .kpi-meta { font-size: 11px; }
+
+  .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .card-header { flex-wrap: wrap; padding: 10px 12px; }
+  .card-body { padding: 10px 12px; }
+  th, td { padding: 7px 8px; font-size: 12px; }
+  .stepper { padding: 10px 12px; gap: 6px; }
+  .step-item { font-size: 11.5px; }
 }
