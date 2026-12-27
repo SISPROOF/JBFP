@@ -85,19 +85,19 @@ const state = {
   },
 
   customers: [
-    { id: 'CUS-101', type: 'פרטי', idNum: '034512890', name: 'דניאל אברהמי', phone: '052-4418820', email: 'daniel@example.co.il', channel: 'WhatsApp', optIn: true, status: 'פעיל' },
-    { id: 'CUS-102', type: 'עסקי', idNum: '514882910', name: 'יקבי רמת הגולן בע"מ', contact: 'תמר שגב', phone: '04-6968400', email: 'fleet@golan.example.co.il', channel: 'דוא"ל', optIn: true, status: 'פעיל' },
-    { id: 'CUS-103', type: 'פרטי', idNum: '029874115', name: 'מאיה כרמלי', phone: '054-7712309', email: 'maya.k@example.co.il', channel: 'SMS', optIn: true, status: 'פעיל' }
+    { id: 'CUS-101', type: 'פרטי', idNum: '000000101', name: 'דניאל אברהמי', phone: '052-0000101', email: 'daniel@demo.example', channel: 'WhatsApp', optIn: true, status: 'פעיל' },
+    { id: 'CUS-102', type: 'עסקי', idNum: '510000102', name: 'גולן לוגיסטיקה בע"מ', contact: 'תמר שגב', phone: '04-0000102', email: 'fleet@golan-demo.example', channel: 'דוא"ל', optIn: true, status: 'פעיל' },
+    { id: 'CUS-103', type: 'פרטי', idNum: '000000103', name: 'מאיה כרמלי', phone: '054-0000103', email: 'maya@demo.example', channel: 'SMS', optIn: true, status: 'פעיל' }
   ],
 
   vehicles: [
-    { plate: '42-819-302', ownerId: 'CUS-101', make: 'טויוטה', model: 'קורולה היברידית', year: 2022, km: 61400, status: 'פעיל', drivers: [{ idNum: '302198441', name: 'עדי אברהמי', phone: '052-4418821', start: '2024-03-10', end: null }] },
-    { plate: '88-204-501', ownerId: 'CUS-102', make: 'יונדאי', model: 'טוסון', year: 2023, km: 44800, status: 'פעיל', drivers: [{ idNum: '204119382', name: 'גיא ברק', phone: '050-8821940', start: '2025-01-15', end: null }] },
+    { plate: '42-819-302', ownerId: 'CUS-101', make: 'טויוטה', model: 'קורולה היברידית', year: 2022, km: 61400, status: 'פעיל', drivers: [{ idNum: '000000201', name: 'עדי אברהמי', phone: '052-0000111', start: '2024-03-10', end: null }] },
+    { plate: '88-204-501', ownerId: 'CUS-102', make: 'יונדאי', model: 'טוסון', year: 2023, km: 44800, status: 'פעיל', drivers: [{ idNum: '000000202', name: 'גיא ברק', phone: '050-0000112', start: '2025-01-15', end: null }] },
     { plate: '61-553-702', ownerId: 'CUS-103', make: 'מאזדה', model: 'CX-5', year: 2021, km: 78200, status: 'פעיל', drivers: [] }
   ],
 
   payers: [
-    { id: 'PAY-01', name: 'הפניקס חברה לביטוח בע"מ', type: 'ביטוח', companyNo: '520023185', contact: 'claims@phoenix.example.co.il' }
+    { id: 'PAY-01', name: 'ביטוח הצפון בע"מ', type: 'ביטוח', companyNo: '520000101', contact: 'claims@north-ins.example' }
   ],
 
   guarantees: [
@@ -287,7 +287,7 @@ const state = {
       version: 1,
       date: '2026-12-23 14:40',
       status: 'מאושרת',
-      approver: 'הפניקס חברה לביטוח בע"מ',
+      approver: 'ביטוח הצפון בע"מ',
       decisionAt: '2026-12-23 14:55',
       rejectReason: '',
       lines: [

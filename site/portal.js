@@ -9,8 +9,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 4 · מודל נתונים',
     title: 'מודל נתונים מושגי — Barker ERD מלא',
     subtitle: '33 ישויות ליבה + 2 תתי-ישויות Box-in-Box, 8 חלשות, 6 קשרי ◇, 2 קשתות XOR ו-11 טבלאות Lookup',
-    svg: './diagrams/rendered/ch04-erd-barker.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch04-erd-barker.drawio'
+    svg: './diagrams/rendered/ch04-erd-barker.svg'
   },
   {
     id: 'ch01-process-tree',
@@ -18,8 +17,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 1 · ייזום ומצב קיים',
     title: 'עץ תהליכים עסקיים (Process Tree)',
     subtitle: '7 עולמות תוכן ו-28 עלי תהליך במצב הקיים (ללא שחקנים וללא סדר כרונולוגי)',
-    svg: './diagrams/rendered/ch01-process-tree.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch01-process-tree.drawio'
+    svg: './diagrams/rendered/ch01-process-tree.svg'
   },
   {
     id: 'ch01-context-diagram',
@@ -27,8 +25,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 1 · ייזום ומצב קיים',
     title: 'תרשים הקשר וגבולות מערכת (Context Diagram)',
     subtitle: 'ישויות חיצוניות וזרימות המידע הנכנסות והיוצאות מגבולות מערכת מוסך "הכוכב"',
-    svg: './diagrams/rendered/ch01-context-diagram.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch01-context-diagram.drawio'
+    svg: './diagrams/rendered/ch01-context-diagram.svg'
   },
   {
     id: 'ch03-packages',
@@ -36,8 +33,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · ארכיטקטורת מארזים',
     title: 'תרשים מארזים (Packages Diagram)',
     subtitle: '11 מארזים עסקיים עצמאיים (PKG-01..PKG-11) בקורלציה 1:1 לערסלי ה-SRS',
-    svg: './diagrams/rendered/ch03-packages.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-packages.drawio'
+    svg: './diagrams/rendered/ch03-packages.svg'
   },
   {
     id: 'ch03-ucd-01-appointments-intake',
@@ -45,8 +41,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · UCD-01',
     title: 'UCD-01: לקוחות, רכבים, תורים וקליטה',
     subtitle: 'כולל דפוס Include + Gen (OCP) להפצת הודעות (SMS / דוא"ל / WhatsApp) ובדיקת קיבולת',
-    svg: './diagrams/rendered/ch03-ucd-01-appointments-intake.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-ucd-01-appointments-intake.drawio'
+    svg: './diagrams/rendered/ch03-ucd-01-appointments-intake.svg'
   },
   {
     id: 'ch03-ucd-02-service-and-quotes',
@@ -54,8 +49,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · UCD-02',
     title: 'UCD-02: כרטיסי טיפול והצעות מחיר',
     subtitle: 'שיבוץ עמדה ומכונאי, אבחון, <<extend>> לדרישת חלפים, אישור הצעה וסגירה טכנית',
-    svg: './diagrams/rendered/ch03-ucd-02-service-and-quotes.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-ucd-02-service-and-quotes.drawio'
+    svg: './diagrams/rendered/ch03-ucd-02-service-and-quotes.svg'
   },
   {
     id: 'ch03-ucd-03-inventory-procurement',
@@ -63,8 +57,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · UCD-03',
     title: 'UCD-03: מלאי, ספקים ורכש',
     subtitle: 'ניפוק והחזרת חלפים, תנועות מלאי (UC-ABS-06), אישור רכש חריג וקליטת משלוח',
-    svg: './diagrams/rendered/ch03-ucd-03-inventory-procurement.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-ucd-03-inventory-procurement.drawio'
+    svg: './diagrams/rendered/ch03-ucd-03-inventory-procurement.svg'
   },
   {
     id: 'ch03-ucd-04-finance-pricing-hr',
@@ -72,8 +65,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · UCD-04',
     title: 'UCD-04: כספים, מחירון ועובדים',
     subtitle: 'כולל דפוס Include + Gen (OCP) לרישום אמצעי תשלום, חשבוניות נעולות ונוכחות צוות',
-    svg: './diagrams/rendered/ch03-ucd-04-finance-pricing-hr.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-ucd-04-finance-pricing-hr.drawio'
+    svg: './diagrams/rendered/ch03-ucd-04-finance-pricing-hr.svg'
   },
   {
     id: 'ch03-activity-01-booking-and-override',
@@ -81,8 +73,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · AD-01',
     title: 'AD-01: קביעת תור ואישור חריגת קיבולת (UC-14)',
     subtitle: 'שחיית תפקידים (Swimlanes), בדיקת קיבולת (UC-ABS-02) ושערי E1–E3',
-    svg: './diagrams/rendered/ch03-activity-01-booking-and-override.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-activity-01-booking-and-override.drawio'
+    svg: './diagrams/rendered/ch03-activity-01-booking-and-override.svg'
   },
   {
     id: 'ch03-activity-02-parts-issuance',
@@ -90,8 +81,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · AD-02',
     title: 'AD-02: ניפוק חלפים אטומי מהמחסן (UC-45)',
     subtitle: 'עיבוד מקבילי (Fork/Join), חסימת מלאי שלילי (E3) ויומן תנועות (UC-ABS-06)',
-    svg: './diagrams/rendered/ch03-activity-02-parts-issuance.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-activity-02-parts-issuance.drawio'
+    svg: './diagrams/rendered/ch03-activity-02-parts-issuance.svg'
   },
   {
     id: 'ch03-activity-03-billing-and-release',
@@ -99,8 +89,7 @@ const DIAGRAMS = [
     chapterLabel: 'פרק 3 · AD-03',
     title: 'AD-03: חיוב, גבייה ושחרור רכב (UC-78 + UC-34)',
     subtitle: 'פיצול מממן צד ג׳ מול לקוח בדלפק ושער השחרור הכפול (E1 זיהוי + E2 תשלום)',
-    svg: './diagrams/rendered/ch03-activity-03-billing-and-release.svg',
-    src: 'https://github.com/SISPROOF/JBFP/blob/main/diagrams/src/ch03-activity-03-billing-and-release.drawio'
+    svg: './diagrams/rendered/ch03-activity-03-billing-and-release.svg'
   }
 ];
 
@@ -236,7 +225,6 @@ function createPanZoom(stageEl, canvasEl, imgEl, readoutEl) {
   const subEl = document.getElementById('viewer-sub');
   const imgEl = document.getElementById('viewer-img');
   const openRawEl = document.getElementById('viewer-open-svg');
-  const openSrcEl = document.getElementById('viewer-open-src');
 
   const mainPZ = createPanZoom(
     document.getElementById('viewer-stage'),
@@ -281,7 +269,6 @@ function createPanZoom(stageEl, canvasEl, imgEl, readoutEl) {
     imgEl.src = d.svg;
     imgEl.alt = d.title;
     openRawEl.href = d.svg;
-    openSrcEl.href = d.src;
     renderList();
     if (sameSrc && imgEl.complete) {
       requestAnimationFrame(mainPZ.fit);

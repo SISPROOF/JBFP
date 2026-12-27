@@ -1252,7 +1252,7 @@ function buildHtmlDocument() {
           למעבר לסביבת הדגמת הפרויקט — לחץ כאן ↗
         </a>
         <div class="cover-cta-note">
-          כולל הפעלת 6 מסכי המערכת עם בקרת תפקידים, צפייה חדה בהגדלה בכל 11 הדיאגרמות ותיעוד מלא של תהליך ה-Docs-as-Code.
+          כולל הפעלת 6 מסכי המערכת עם בקרת תפקידים וצפייה חדה בהגדלה בכל 11 הדיאגרמות הווקטוריות.
         </div>
       </div>
 
@@ -1260,7 +1260,7 @@ function buildHtmlDocument() {
         <tr><td>שם המגיש</td><td><strong>אמיר סיסו</strong></td></tr>
         <tr><td>מרצה הקורס</td><td>אייל שניידר</td></tr>
         <tr><td>מועד הגשה</td><td>דצמבר 2026</td></tr>
-        <tr><td>סביבת הדגמה ומאגר</td><td><a href="${PORTAL_URL}" target="_blank" rel="noopener"><span class="ltr-iso" dir="ltr">sisproof.github.io/JBFP</span></a> &nbsp;·&nbsp; <a href="${REPO_URL}" target="_blank" rel="noopener"><span class="ltr-iso" dir="ltr">github.com/SISPROOF/JBFP</span></a></td></tr>
+        <tr><td>סביבת הדגמה חיה</td><td><a href="${PORTAL_URL}" target="_blank" rel="noopener"><span class="ltr-iso" dir="ltr">sisproof.github.io/JBFP</span></a></td></tr>
       </table>
     </div>
   </section>
@@ -1293,7 +1293,7 @@ function buildHtmlDocument() {
         <div><strong>פורטל הפרויקט הראשי:</strong> <a href="${PORTAL_URL}" target="_blank" rel="noopener">למעבר לפורטל ↗</a></div>
         <div><strong>אב-טיפוס חי (6 מסכים):</strong> <a href="${PROTOTYPE_URL}" target="_blank" rel="noopener">להפעלת האב-טיפוס ↗</a></div>
         <div><strong>מודל Barker ERD בהגדלה:</strong> <a href="${PORTAL_URL}#diagram=ch04-erd-barker" target="_blank" rel="noopener">לפתיחה ב-Zoom &amp; Pan ↗</a></div>
-        <div><strong>מאגר Docs-as-Code ויומני בקרה:</strong> <a href="${REPO_URL}" target="_blank" rel="noopener">למאגר GitHub ↗</a></div>
+        <div><strong>סטודיו כל 11 הדיאגרמות:</strong> <a href="${PORTAL_URL}#diagrams" target="_blank" rel="noopener">לפתיחת הסטודיו ↗</a></div>
       </div>
     </div>
   </section>
